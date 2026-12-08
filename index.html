@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Título otimizado para SEO -->
 <title>Zabaleta Milano | Apartamentos na Av. Dom Joaquim - Pelotas</title>
-<meta name="description" content="Pré-lançamento na Av. Dom Joaquim, Pelotas: apartamentos de 3 dormitórios de 112 a 170 m², 100% com sol garantido e parque privativo de 550 m². Lista VIP.">
+<meta name="description" content="Pré-lançamento na Av. Dom Joaquim, Pelotas: apartamentos de 3 dormitórios de 112 a 170 m², 100% com sol garantido e parque privativo de 550 m². Decorado aberto para visita.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zabaletamilano.net/">
 <!-- Open Graph / WhatsApp / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zabaletamilano.net/">
 <meta property="og:title" content="Zabaleta Milano · Av. Dom Joaquim, Pelotas">
-<meta property="og:description" content="A maioria absoluta dos apartamentos com frente norte. 3 dormitórios, 112 a 170 m² e parque privativo de 550 m². Acesse a lista de interessados.">
+<meta property="og:description" content="A maioria absoluta dos apartamentos com frente norte. 3 dormitórios, 112 a 170 m² e parque privativo de 550 m². Decorado aberto para visita.">
 <meta property="og:image" content="https://zabaletamilano.net/img/fachada-milano-noite.jpg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
@@ -424,6 +424,15 @@
     .conv-grid{grid-template-columns:1fr;}
     section{padding:68px 0;}
   }
+  /* Plantas com cadeado e visita ao decorado */
+  a.lock,.gal a.lock{position:relative;cursor:pointer;text-decoration:none;}
+  a.lock .selo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;background:#16191E;color:#F6F2EA;border:1px solid var(--champ);border-radius:40px;padding:10px 16px;font-family:'Montserrat',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.04em;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+  .gal-plantas a.lock .selo{font-size:0.66rem;line-height:1.35;padding:8px 10px;white-space:normal;width:86%;text-align:center;}
+  .cta-final .lead-form p.sub{color:#5F5A50;}
+  .jor-cta.visita{margin-top:0;}
+  .jor-cta.visita h2{font-size:clamp(1.5rem,3vw,2.1rem);color:#F6F2EA;margin:10px 0 8px;}
+  .gal.gal-plantas{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:700px){.gal.gal-plantas{grid-template-columns:1fr;}}
 </style>
 <!-- Schema.org: dados estruturados imobiliários -->
 <script type="application/ld+json">
@@ -548,7 +557,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 <header>
   <div class="wrap">
     <img class="logo" src="img/logo-zabaleta.webp" alt="Construtora Zabaleta">
-    <a href="#lista" class="btn btn-outline">Lista de interessados</a>
+    <a href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20ao%20decorado%20do%20Zabaleta%20Milano." class="btn btn-outline">Agendar visita</a>
   </div>
 </header>
 
@@ -564,34 +573,15 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   </div>
 </section>
 
-<section class="jornada" id="jornada">
+<section class="jornada" id="decorado">
   <div class="wrap">
-    <div class="jor-top">
+    <div class="jor-cta visita">
       <div>
-        <p class="eyebrow">A jornada do lançamento</p>
-        <h2>A ordem de escolha das unidades se define no dia 26/11, às 20h.</h2>
-        <p class="lead">No Dia do Pix, a chave sai no Instagram da Zabaleta. O horário do seu Pix, junto com a forma de pagamento, define a sua vez de escolher a unidade no evento de assinaturas.</p>
+        <p class="eyebrow">Decorado aberto para visita</p>
+        <h2>Antes de escolher, experimente o extraordinário.</h2>
+        <p>Texturas, luz e espaço para sentir com calma. Av. Dom Joaquim, 1371, ao lado do terreno, com hora marcada.</p>
       </div>
-      <div class="jor-count" id="jorCount">
-        <p class="lbl" id="jorLbl">Faltam para o Dia do Pix</p>
-        <div class="nums">
-          <div class="n"><b id="jD">--</b><span>dias</span></div>
-          <div class="n"><b id="jH">--</b><span>horas</span></div>
-          <div class="n"><b id="jM">--</b><span>min</span></div>
-          <div class="n"><b id="jS">--</b><span>seg</span></div>
-        </div>
-        <p class="quando" id="jorQuando">Quinta, 26 de novembro, às 20h</p>
-      </div>
-    </div>
-    <ol class="jor-steps">
-      <li class="jor-step" data-fim="2026-11-18T23:59:59-03:00"><span class="dot"></span><div class="data">18.11<small>previsão</small></div><h3>Book de vendas</h3><p>Plantas e valores de cada unidade. Envio para você assim que sair.</p><span class="tag prox">Próxima etapa</span></li>
-      <li class="jor-step" data-fim="2026-11-26T20:00:00-03:00"><span class="dot"></span><div class="data">26.11<small>às 20h</small></div><h3>Dia do Pix</h3><p>A chave sai no Instagram da Zabaleta. O horário do seu Pix define sua posição.</p><span class="tag prox">Próxima etapa</span><span class="tag ok">Concluído</span></li>
-      <li class="jor-step" data-fim="2026-11-30T23:59:59-03:00"><span class="dot"></span><div class="data">30.11<small>segunda</small></div><h3>Agendamento</h3><p>A Zabaleta liga para você e marca o seu horário.</p><span class="tag prox">Próxima etapa</span><span class="tag ok">Concluído</span></li>
-      <li class="jor-step" data-fim="2026-12-05T23:59:59-03:00"><span class="dot"></span><div class="data">04 e 05.12<small>sexta e sábado</small></div><h3>Evento de assinaturas</h3><p>Você escolhe a unidade e assina. A vez segue a forma de pagamento e o horário do Pix.</p><span class="tag prox">Próxima etapa</span><span class="tag ok">Concluído</span></li>
-    </ol>
-    <div class="jor-cta">
-      <p><b>Quem chega ao dia 26 com tudo combinado não perde tempo na hora do Pix.</b> Fale comigo antes para receber o book assim que sair, entender as formas de pagamento e saber exatamente o que fazer às 20h.</p>
-      <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20me%20preparar%20para%20o%20Dia%20do%20Pix%20do%20Zabaleta%20Milano%20(26%2F11%20%C3%A0s%2020h)%20e%20receber%20o%20book%20de%20vendas.">Quero me preparar para o Pix</a>
+      <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20ao%20decorado%20do%20Zabaleta%20Milano.">Agendar visita</a>
     </div>
   </div>
 </section>
@@ -734,7 +724,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     <div class="plantas-intro">
       <p class="eyebrow">As plantas</p>
       <h2>Seis plantas de 3 dormitórios. Cada final tem a sua.</h2>
-      <p style="margin-top:12px;font-size:0.95rem;opacity:0.8;">De 111,91 a 169,63 m². Os finais 01 e 02 têm elevador privativo. Escolha um final para ver a planta e as imagens do apartamento decorado.</p>
+      <p style="margin-top:12px;font-size:0.95rem;opacity:0.8;">De 111,91 a 169,63 m². Os finais 01 e 02 têm elevador privativo. Veja as imagens de cada apartamento. A planta eu envio para você no WhatsApp.</p>
     </div>
     <div class="un-tabs" role="tablist" aria-label="Plantas do Zabaleta Milano">
       <button type="button" class="un-tab" role="tab" id="tab-f01" aria-controls="un-f01" aria-selected="true"><b>Final 01</b><span>163,94 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f02" aria-controls="un-f02" aria-selected="false"><b>Final 02</b><span>169,63 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f03" aria-controls="un-f03" aria-selected="false"><b>Final 03</b><span>134,16 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f04" aria-controls="un-f04" aria-selected="false"><b>Final 04</b><span>123,65 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f05" aria-controls="un-f05" aria-selected="false"><b>Final 05</b><span>129,81 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f06" aria-controls="un-f06" aria-selected="false"><b>Final 06</b><span>111,91 m²</span></button>
@@ -743,53 +733,53 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
       <div class="un-head"><h3>Final 01</h3><p class="meta">3 dormitórios · 163,94 m² · elevador privativo</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-01-1.webp"><img src="img/final-01-1.webp" alt="Living e jantar integrados do Final 01, com vista da cidade" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-01.webp"><img src="img/planta-final-01.webp" alt="Planta humanizada do Final 01, 163,94 m²" width="1200" height="1135" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 01" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2001%20do%20Zabaleta%20Milano%20%28163%2C94%20m%C2%B2%29."><img src="img/planta-final-01-trava.webp" alt="Planta humanizada do Final 01, 163,94 m²" width="1200" height="1135" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 01</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-01-2.webp"><img src="img/final-01-2.webp" alt="Estar do Final 01 junto à janela" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-01-3.webp"><img src="img/final-01-3.webp" alt="Suíte do Final 01 com closet" width="900" height="450" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living e jantar integrados, com vidro do piso ao teto. A suíte master tem closet e banheiro com banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2001%20do%20Zabaleta%20Milano%20%28163%2C94%20m%C2%B2%29.">Quero saber do Final 01</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-01-2.webp"><img src="img/final-01-2.webp" alt="Estar do Final 01 junto à janela" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-01-3.webp"><img src="img/final-01-3.webp" alt="Suíte do Final 01 com closet" width="900" height="450" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living e jantar integrados, com vidro do piso ao teto. A suíte master tem closet e banheiro com banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2001%20do%20Zabaleta%20Milano%20%28163%2C94%20m%C2%B2%29.">Receber a planta do Final 01</a></div></div>
     </article>
     <article class="un" id="un-f02" role="tabpanel" aria-labelledby="tab-f02" hidden>
       <div class="un-head"><h3>Final 02</h3><p class="meta">3 dormitórios · 169,63 m² · elevador privativo</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-02-1.webp"><img src="img/final-02-1.webp" alt="Living e cozinha integrados do Final 02" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-02.webp"><img src="img/planta-final-02.webp" alt="Planta humanizada do Final 02, 169,63 m²" width="1200" height="1112" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 02" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2002%20do%20Zabaleta%20Milano%20%28169%2C63%20m%C2%B2%29."><img src="img/planta-final-02-trava.webp" alt="Planta humanizada do Final 02, 169,63 m²" width="1200" height="1112" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 02</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-02-2.webp"><img src="img/final-02-2.webp" alt="Jantar do Final 02 com vista da cidade" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-02-3.webp"><img src="img/final-02-3.webp" alt="Closet e suíte do Final 02" width="900" height="450" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>A maior planta tipo do Milano. Living, jantar e cozinha com ilha num só ambiente, e suíte master com closet e banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2002%20do%20Zabaleta%20Milano%20%28169%2C63%20m%C2%B2%29.">Quero saber do Final 02</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-02-2.webp"><img src="img/final-02-2.webp" alt="Jantar do Final 02 com vista da cidade" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-02-3.webp"><img src="img/final-02-3.webp" alt="Closet e suíte do Final 02" width="900" height="450" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>A maior planta tipo do Milano. Living, jantar e cozinha com ilha num só ambiente, e suíte master com closet e banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2002%20do%20Zabaleta%20Milano%20%28169%2C63%20m%C2%B2%29.">Receber a planta do Final 02</a></div></div>
     </article>
     <article class="un" id="un-f03" role="tabpanel" aria-labelledby="tab-f03" hidden>
       <div class="un-head"><h3>Final 03</h3><p class="meta">3 dormitórios · 134,16 m²</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-03-1.webp"><img src="img/final-03-1.webp" alt="Living com lareira do Final 03" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-03.webp"><img src="img/planta-final-03.webp" alt="Planta humanizada do Final 03, 134,16 m²" width="1086" height="1200" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 03" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2003%20do%20Zabaleta%20Milano%20%28134%2C16%20m%C2%B2%29."><img src="img/planta-final-03-trava.webp" alt="Planta humanizada do Final 03, 134,16 m²" width="1086" height="1200" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 03</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-03-2.webp"><img src="img/final-03-2.webp" alt="Cozinha com bancada do Final 03" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com lareira, cozinha com bancada e sacada com espaço para mesa. A suíte master tem banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2003%20do%20Zabaleta%20Milano%20%28134%2C16%20m%C2%B2%29.">Quero saber do Final 03</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-03-2.webp"><img src="img/final-03-2.webp" alt="Cozinha com bancada do Final 03" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com lareira, cozinha com bancada e sacada com espaço para mesa. A suíte master tem banheira.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2003%20do%20Zabaleta%20Milano%20%28134%2C16%20m%C2%B2%29.">Receber a planta do Final 03</a></div></div>
     </article>
     <article class="un" id="un-f04" role="tabpanel" aria-labelledby="tab-f04" hidden>
       <div class="un-head"><h3>Final 04</h3><p class="meta">3 dormitórios · 123,65 m²</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-04-1.webp"><img src="img/final-04-1.webp" alt="Living com parede de pedra do Final 04" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-04.webp"><img src="img/planta-final-04.webp" alt="Planta humanizada do Final 04, 123,65 m²" width="1200" height="777" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 04" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2004%20do%20Zabaleta%20Milano%20%28123%2C65%20m%C2%B2%29."><img src="img/planta-final-04-trava.webp" alt="Planta humanizada do Final 04, 123,65 m²" width="1200" height="777" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 04</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-04-2.webp"><img src="img/final-04-2.webp" alt="Sacada do Final 04 com vista da cidade" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com parede de pedra e uma sacada ampla, que funciona como mais uma sala.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2004%20do%20Zabaleta%20Milano%20%28123%2C65%20m%C2%B2%29.">Quero saber do Final 04</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-04-2.webp"><img src="img/final-04-2.webp" alt="Sacada do Final 04 com vista da cidade" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com parede de pedra e uma sacada ampla, que funciona como mais uma sala.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2004%20do%20Zabaleta%20Milano%20%28123%2C65%20m%C2%B2%29.">Receber a planta do Final 04</a></div></div>
     </article>
     <article class="un" id="un-f05" role="tabpanel" aria-labelledby="tab-f05" hidden>
       <div class="un-head"><h3>Final 05</h3><p class="meta">3 dormitórios · 129,81 m²</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-05-1.webp"><img src="img/final-05-1.webp" alt="Living com cozinha do Final 05" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-05.webp"><img src="img/planta-final-05.webp" alt="Planta humanizada do Final 05, 129,81 m²" width="1200" height="1067" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 05" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2005%20do%20Zabaleta%20Milano%20%28129%2C81%20m%C2%B2%29."><img src="img/planta-final-05-trava.webp" alt="Planta humanizada do Final 05, 129,81 m²" width="1200" height="1067" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 05</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-05-2.webp"><img src="img/final-05-2.webp" alt="Living e jantar do Final 05" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-05-3.webp"><img src="img/final-05-3.webp" alt="Suíte do Final 05 com closet de vidro" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-05-4.webp"><img src="img/final-05-4.webp" alt="Suíte do Final 05 com vista" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living e cozinha integrados, sacada com espaço para mesa e suíte master com closet de vidro.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2005%20do%20Zabaleta%20Milano%20%28129%2C81%20m%C2%B2%29.">Quero saber do Final 05</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-05-2.webp"><img src="img/final-05-2.webp" alt="Living e jantar do Final 05" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-05-3.webp"><img src="img/final-05-3.webp" alt="Suíte do Final 05 com closet de vidro" width="900" height="900" loading="lazy" decoding="async"></a></figure><figure class="un-foto"><a href="img/final-05-4.webp"><img src="img/final-05-4.webp" alt="Suíte do Final 05 com vista" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living e cozinha integrados, sacada com espaço para mesa e suíte master com closet de vidro.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2005%20do%20Zabaleta%20Milano%20%28129%2C81%20m%C2%B2%29.">Receber a planta do Final 05</a></div></div>
     </article>
     <article class="un" id="un-f06" role="tabpanel" aria-labelledby="tab-f06" hidden>
       <div class="un-head"><h3>Final 06</h3><p class="meta">3 dormitórios · 111,91 m²</p></div>
       <div class="un-grid">
         <figure class="un-foto main"><a href="img/final-06-1.webp"><img src="img/final-06-1.webp" alt="Living com lareira do Final 06" width="1400" height="700" loading="lazy" decoding="async"></a></figure>
-        <figure class="un-planta"><a href="img/planta-final-06.webp"><img src="img/planta-final-06.webp" alt="Planta humanizada do Final 06, 111,91 m²" width="861" height="1200" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
+        <figure class="un-planta"><a class="lock" aria-label="Receber a planta do Final 06" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2006%20do%20Zabaleta%20Milano%20%28111%2C91%20m%C2%B2%29."><img src="img/planta-final-06-trava.webp" alt="Planta humanizada do Final 06, 111,91 m²" width="861" height="1200" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Planta do Final 06</figcaption></figure>
       </div>
-      <div class="un-fotos"><figure class="un-foto"><a href="img/final-06-2.webp"><img src="img/final-06-2.webp" alt="Living e cozinha do Final 06" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com lareira e cozinha com ilha voltada para a sala.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Final%2006%20do%20Zabaleta%20Milano%20%28111%2C91%20m%C2%B2%29.">Quero saber do Final 06</a></div></div>
+      <div class="un-fotos"><figure class="un-foto"><a href="img/final-06-2.webp"><img src="img/final-06-2.webp" alt="Living e cozinha do Final 06" width="900" height="900" loading="lazy" decoding="async"></a></figure><div class="un-info"><p>Living com lareira e cozinha com ilha voltada para a sala.</p><a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20a%20planta%20do%20Final%2006%20do%20Zabaleta%20Milano%20%28111%2C91%20m%C2%B2%29.">Receber a planta do Final 06</a></div></div>
     </article>
     <div class="pav">
       <h3 class="gal-titulo">O edifício, andar por andar</h3>
-      <div class="gal gal-4 gal-plantas"><figure class="zoom"><a href="img/pav-terreo.webp"><img src="img/pav-terreo-t.webp" alt="Planta do pavimento térreo: hall de entrada, jardim e garagens" width="700" height="295" loading="lazy" decoding="async"></a><figcaption>Térreo · hall, jardim e garagens</figcaption></figure><figure class="zoom"><a href="img/pav-3-andar.webp"><img src="img/pav-3-andar-t.webp" alt="Planta do 3º pavimento: academia, salão de festas infantil, pet spa e garagens" width="700" height="332" loading="lazy" decoding="async"></a><figcaption>3º andar · academia, salão infantil e pet spa</figcaption></figure><figure class="zoom"><a href="img/pav-tipo.webp"><img src="img/pav-tipo-t.webp" alt="Planta do pavimento tipo, do 5º ao 15º andar" width="700" height="448" loading="lazy" decoding="async"></a><figcaption>Pavimento tipo · 5º ao 15º andar</figcaption></figure><figure class="zoom"><a href="img/pav-rooftop.webp"><img src="img/pav-rooftop-t.webp" alt="Planta do rooftop: salão de festas, gourmet externo, piscina, Salotto Milano e as duas coberturas" width="700" height="445" loading="lazy" decoding="async"></a><figcaption>Rooftop · lazer e coberturas</figcaption></figure></div>
+      <div class="gal gal-4 gal-plantas"><figure class="zoom"><a href="img/pav-terreo.webp"><img src="img/pav-terreo-t.webp" alt="Planta do pavimento térreo: hall de entrada, jardim e garagens" width="700" height="295" loading="lazy" decoding="async"></a><figcaption>Térreo · hall, jardim e garagens</figcaption></figure><figure class="zoom"><a href="img/pav-3-andar.webp"><img src="img/pav-3-andar-t.webp" alt="Planta do 3º pavimento: academia, salão de festas infantil, pet spa e garagens" width="700" height="332" loading="lazy" decoding="async"></a><figcaption>3º andar · academia, salão infantil e pet spa</figcaption></figure><figure class="zoom"><a href="img/pav-rooftop-lazer.webp"><img src="img/pav-rooftop-lazer-t.webp" alt="Planta do rooftop: salão de festas, gourmet externo, piscina, Salotto Milano e as duas coberturas" width="700" height="445" loading="lazy" decoding="async"></a><figcaption>Rooftop · lazer</figcaption></figure></div>
     </div>
     <p class="img-caption">Perspectivas e plantas ilustrativas</p>
   </div>
@@ -798,9 +788,9 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 <section id="coberturas">
   <div class="wrap">
     <div class="cob-intro">
-      <p class="eyebrow">As coberturas</p>
-      <h2>Duas coberturas no Milano. Uma já tem dono.</h2>
-      <p>As imagens e as plantas oficiais das duas unidades do topo do edifício, ambas com elevador privativo.</p>
+      <p class="eyebrow">Cobertura duplex</p>
+      <h2>No topo do Milano, uma casa de dois andares.</h2>
+      <p>269,54 m² com elevador privativo. Veja os ambientes e peça as plantas dos dois pavimentos.</p>
     </div>
 
     <article class="cob">
@@ -809,44 +799,22 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
           <h3>Cobertura Duplex 1501</h3>
           <p class="meta">269,54 m² · dois pavimentos · elevador privativo</p>
         </div>
-        <span class="cob-status">Disponível</span>
+        
       </div>
       <div class="cob-grid">
         <figure class="cob-ph main"><img src="img/cob-duplex-living.webp" alt="Living da Cobertura Duplex 1501 com pé-direito duplo, mezanino, lareira e janelas do piso ao teto" width="1400" height="700" loading="lazy" decoding="async"></figure>
         <div class="cob-plantas">
-          <figure class="cob-planta"><a href="img/planta-duplex-inferior.webp" target="_blank" rel="noopener"><img src="img/planta-duplex-inferior.webp" alt="Planta humanizada do pavimento inferior da Cobertura Duplex 1501" width="1400" height="1344" loading="lazy" decoding="async"></a><figcaption>Pavimento inferior · toque para ampliar</figcaption></figure>
-          <figure class="cob-planta"><a href="img/planta-duplex-superior.webp" target="_blank" rel="noopener"><img src="img/planta-duplex-superior.webp" alt="Planta humanizada do pavimento superior da Cobertura Duplex 1501" width="1400" height="1152" loading="lazy" decoding="async"></a><figcaption>Pavimento superior · toque para ampliar</figcaption></figure>
+          <figure class="cob-planta"><a class="lock" aria-label="Receber a planta da duplex, pavimento inferior" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20as%20plantas%20da%20Cobertura%20Duplex%201501%20do%20Zabaleta%20Milano."><img src="img/planta-duplex-inferior-trava.webp" alt="Planta humanizada do pavimento inferior da Cobertura Duplex 1501" width="1400" height="1344" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Pavimento inferior</figcaption></figure>
+          <figure class="cob-planta"><a class="lock" aria-label="Receber a planta da duplex, pavimento superior" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20as%20plantas%20da%20Cobertura%20Duplex%201501%20do%20Zabaleta%20Milano."><img src="img/planta-duplex-superior-trava.webp" alt="Planta humanizada do pavimento superior da Cobertura Duplex 1501" width="1400" height="1152" loading="lazy" decoding="async"><span class="selo">Receber a planta</span></a><figcaption>Pavimento superior</figcaption></figure>
         </div>
         <figure class="cob-ph"><img src="img/cob-duplex-suite.webp" alt="Suíte da Cobertura Duplex 1501 com closet iluminado" width="1400" height="700" loading="lazy" decoding="async"></figure>
         <figure class="cob-ph"><img src="img/cob-duplex-banho.webp" alt="Banheiro da suíte master da Cobertura Duplex 1501 com banheira e forro em madeira" width="1400" height="1400" loading="lazy" decoding="async"></figure>
         <div class="cob-info">
           <p>Living com pé-direito duplo e escada aberta para o pavimento de cima. A suíte master tem 40,10 m² e banheiro de 11,9 m², com chuveiro duplo e espera para banheira.</p>
-          <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20conhecer%20a%20Cobertura%20Duplex%201501%20do%20Zabaleta%20Milano.">Quero conhecer a duplex</a>
+          <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20receber%20as%20plantas%20da%20Cobertura%20Duplex%201501%20do%20Zabaleta%20Milano.">Receber as plantas da duplex</a>
         </div>
       </div>
       <p class="img-caption">Perspectivas e plantas ilustrativas</p>
-    </article>
-
-    <article class="cob vendida">
-      <div class="cob-head">
-        <div>
-          <h3>Cobertura Horizontal 1602</h3>
-          <p class="meta">227,06 m² · elevador privativo</p>
-        </div>
-        <span class="cob-status">Vendida</span>
-      </div>
-      <div class="cob-grid">
-        <figure class="cob-ph main"><img src="img/cob-horizontal-living.webp" alt="Living e cozinha integrados da Cobertura Horizontal 1602, vendida" width="1400" height="700" loading="lazy" decoding="async"></figure>
-        <div class="cob-plantas">
-          <figure class="cob-planta"><a href="img/planta-horizontal.webp" target="_blank" rel="noopener"><img src="img/planta-horizontal.webp" alt="Planta humanizada da Cobertura Horizontal 1602, vendida" width="1400" height="678" loading="lazy" decoding="async"></a><figcaption>Planta · toque para ampliar</figcaption></figure>
-        </div>
-        <figure class="cob-ph"><img src="img/cob-horizontal-estar.webp" alt="Estar da Cobertura Horizontal 1602, vendida" width="1400" height="1400" loading="lazy" decoding="async"></figure>
-        <figure class="cob-ph"><img src="img/cob-horizontal-suite.webp" alt="Closet e suíte da Cobertura Horizontal 1602, vendida" width="1400" height="700" loading="lazy" decoding="async"></figure>
-        <div class="cob-info">
-          <p>Vendida no pré-lançamento. A Cobertura Duplex 1501 é a única cobertura ainda disponível no Milano.</p>
-        </div>
-      </div>
-      <p class="img-caption">Perspectivas e planta ilustrativas</p>
     </article>
   </div>
 </section>
@@ -927,12 +895,9 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
         <figcaption class="img-caption">Perspectiva ilustrativa</figcaption>
       </figure>
     </div>
-    <h3 class="gal-titulo">Mais imagens do lazer</h3>
-    <div class="gal gal-5"><figure class="zoom"><a href="img/piscina-borda.webp"><img src="img/piscina-borda-t.webp" alt="Piscina de borda infinita no rooftop com a cidade ao fundo" width="640" height="320" loading="lazy" decoding="async"></a><figcaption>Piscina · borda infinita</figcaption></figure><figure class="zoom"><a href="img/piscina-deck.webp"><img src="img/piscina-deck-t.webp" alt="Deck de madeira da piscina com espreguiçadeira e vista da cidade" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Piscina · deck</figcaption></figure><figure class="zoom"><a href="img/gourmet-bar.webp"><img src="img/gourmet-bar-t.webp" alt="Balcão de bar do gourmet externo com lareira e vista do rooftop" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Gourmet externo · bar</figcaption></figure><figure class="zoom"><a href="img/salao-mesa-posta.webp"><img src="img/salao-mesa-posta-t.webp" alt="Mesa redonda posta no salão de festas do rooftop" width="639" height="640" loading="lazy" decoding="async"></a><figcaption>Salão de festas · mesa posta</figcaption></figure><figure class="zoom"><a href="img/salao-jantar.webp"><img src="img/salao-jantar-t.webp" alt="Jantar no salão de festas do rooftop" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Salão de festas · jantar</figcaption></figure><figure class="zoom"><a href="img/salotto-poltronas.webp"><img src="img/salotto-poltronas-t.webp" alt="Poltronas e lenha no Salotto Milano" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Salotto Milano · estar</figcaption></figure><figure class="zoom"><a href="img/salotto-lareira.webp"><img src="img/salotto-lareira-t.webp" alt="Lareira do Salotto Milano" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Salotto Milano · lareira</figcaption></figure><figure class="zoom"><a href="img/academia-esteira.webp"><img src="img/academia-esteira-t.webp" alt="Esteiras da academia com janelas para a Dom Joaquim" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Academia · esteiras</figcaption></figure><figure class="zoom"><a href="img/infantil-arvore.webp"><img src="img/infantil-arvore-t.webp" alt="Salão infantil com árvore cenográfica e TV" width="640" height="320" loading="lazy" decoding="async"></a><figcaption>Salão infantil · árvore</figcaption></figure><figure class="zoom"><a href="img/infantil-bolinhas.webp"><img src="img/infantil-bolinhas-t.webp" alt="Piscina de bolinhas no salão de festas infantil" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Salão infantil · bolinhas</figcaption></figure></div>
-    <p class="img-caption" style="color:#C9C3B5;margin-top:10px;">Perspectivas ilustrativas</p>
     <div class="lazer-gallery-cta">
-      <p>As condições de pré-lançamento chegam primeiro para quem está na lista.</p>
-      <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20vi%20as%20%C3%A1reas%20de%20lazer%20do%20Zabaleta%20Milano%20e%20quero%20receber%20as%20condi%C3%A7%C3%B5es%20do%20pr%C3%A9-lan%C3%A7amento.">Quero receber as condições</a>
+      <p>O book completo do Milano existe em capa dura, com todas as imagens e plantas.</p>
+      <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20marcar%20um%20hor%C3%A1rio%20para%20ver%20o%20book%20do%20Zabaleta%20Milano.">Ver o book comigo</a>
     </div>
   </div>
 </section>
@@ -994,7 +959,6 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
       <h2>Comprar na planta é comprar a entrega. Aqui, ela tem 44 anos de histórico.</h2>
       <p>A Construtora Zabaleta ergue Pelotas desde 1982: dos edifícios neoclássicos que marcaram a arquitetura da cidade à nova geração contemporânea, de fachadas em ACM e pele de vidro, que este empreendimento representa.</p>
       <p>É também uma das poucas construtoras da região certificadas <b>Great Place to Work</b>, entre as melhores empresas para se trabalhar no Rio Grande do Sul. Obra boa começa em equipe que fica.</p>
-      <p>Neste momento de pré-lançamento, o cadastro na lista não envolve compromisso de compra: envolve prioridade. As condições chegam primeiro para quem já está dentro.</p>
     </div>
   </div>
   <div class="wrap">
@@ -1017,21 +981,21 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 <section class="cta-final" id="lista">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Lista de interessados</p>
-      <h2>As melhores unidades nunca chegam ao lançamento.</h2>
-      <p>Em todo pré-lançamento, andar alto, posição e cobertura são escolhidos por quem entrou antes. Das duas coberturas, uma já foi vendida. Com unidades especiais limitadas, a ordem da lista vai importar.</p>
-      <p>O cadastro garante o envio antecipado das condições de pré-lançamento, sem compromisso de compra.</p>
-      <div class="scarcity">Resta 1 cobertura · unidades especiais limitadas · atendimento direto com o corretor responsável</div>
+      <p class="eyebrow">Visita ao decorado</p>
+      <h2>Qual apartamento do Milano combina com a sua casa?</h2>
+      <p>Marque a visita e conheça o decorado. Na conversa eu apresento as plantas e as condições do apartamento que você escolher.</p>
+      <p>A visita não envolve compromisso de compra.</p>
+      <div class="scarcity">Av. Dom Joaquim, 1371 · com hora marcada · atendimento direto com o corretor responsável</div>
     </div>
     <form class="lead-form" id="leadForm">
-      <h3>Entrar na lista de interessados</h3>
+      <h3>Agendar visita ao decorado</h3>
       <p class="sub">Preencha e fale direto com o corretor responsável no WhatsApp.</p>
       <label for="nome">Nome</label>
       <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
       <label for="telefone">Telefone / WhatsApp</label>
       <input type="tel" id="telefone" name="telefone" required placeholder="(53) 9xxxx-xxxx">
-      <button type="submit" class="btn">Garantir prioridade na lista</button>
-      <a class="whatsapp-direct" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20entrar%20na%20lista%20de%20interessados%20do%20Zabaleta%20Milano%2C%20na%20Av.%20Dom%20Joaquim.">ou fale direto pelo WhatsApp, sem preencher o formulário</a>
+      <button type="submit" class="btn">Agendar minha visita</button>
+      <a class="whatsapp-direct" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20ao%20decorado%20do%20Zabaleta%20Milano.">ou fale direto pelo WhatsApp, sem preencher o formulário</a>
     </form>
   </div>
 </section>
@@ -1043,7 +1007,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   </div>
   <p>Zabaleta Milano · Realização: Construtora Zabaleta (desde 1982) · Vendas Exclusivas: Rodrigo Maysonnave Fernandes · CRECI-RS 61.580</p>
   <p>Rua XV de Novembro, 666, Loja 67, Galeria Zabaleta, Pelotas/RS · WhatsApp: (53) 98104-1499 · Site: zabaletamilano.net</p>
-  <p class="legal">Empreendimento em fase de pré-lançamento. Imagens, metragens e informações são preliminares e podem ser alteradas até o registro de incorporação. Cadastro de interesse sem compromisso de compra.</p>
+  <p class="legal">Empreendimento em fase de pré-lançamento. Imagens, metragens e informações são preliminares e podem ser alteradas até o registro de incorporação. Contato sem compromisso de compra.</p>
 </footer>
 
 <script>
@@ -1051,7 +1015,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     e.preventDefault();
     var nome = document.getElementById('nome').value.trim();
     var telefone = document.getElementById('telefone').value.trim();
-    var msg = 'Olá, quero entrar na lista de interessados do Zabaleta Milano, na Av. Dom Joaquim.\nNome: ' + nome + '\nTelefone: ' + telefone;
+    var msg = 'Olá, quero agendar uma visita ao decorado do Zabaleta Milano.\nNome: ' + nome + '\nTelefone: ' + telefone;
     var url = 'https://wa.me/5553981041499?text=' + encodeURIComponent(msg);
     if (window.innerWidth < 768) { window.location.href = url; } else { window.open(url, '_blank'); }
   });
@@ -1148,7 +1112,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 (function(){
   var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
   function fechar(){lb.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src');}
-  document.querySelectorAll('.cob-planta a,.un-planta a,.un-foto a,.zoom a').forEach(function(a){
+  document.querySelectorAll('.cob-planta a:not(.lock),.un-planta a:not(.lock),.un-foto a,.zoom a:not(.lock)').forEach(function(a){
     a.removeAttribute('target');
     a.addEventListener('click',function(e){
       e.preventDefault();
@@ -1171,36 +1135,6 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   tabs.forEach(function(b){b.addEventListener('click',function(){
     tabs.forEach(function(o){var on=o===b;o.setAttribute('aria-selected',on?'true':'false');document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
   });});
-})();
-</script>
-<script>
-(function(){
-  var marcos=[
-    {t:new Date('2026-11-26T20:00:00-03:00'),lbl:'Faltam para o Dia do Pix',q:'Quinta, 26 de novembro, às 20h'},
-    {t:new Date('2026-11-30T09:00:00-03:00'),lbl:'Faltam para o agendamento',q:'Segunda, 30 de novembro'},
-    {t:new Date('2026-12-04T09:00:00-03:00'),lbl:'Faltam para o evento de assinaturas',q:'Sexta e sábado, 04 e 05 de dezembro'}
-  ];
-  var passos=[].slice.call(document.querySelectorAll('.jor-step[data-fim]'));
-  var box=document.getElementById('jorCount');
-  function dois(n){return (n<10?'0':'')+n;}
-  function tick(){
-    var agora=Date.now(),achou=false;
-    passos.forEach(function(p){p.classList.remove('feito','agora');});
-    passos.forEach(function(p){
-      if(new Date(p.getAttribute('data-fim')).getTime()<agora)p.classList.add('feito');
-      else if(!achou){p.classList.add('agora');achou=true;}
-    });
-    var m=null;for(var i=0;i<marcos.length;i++){if(marcos[i].t.getTime()>agora){m=marcos[i];break;}}
-    if(!m){box.style.display='none';return;}
-    var s=Math.floor((m.t.getTime()-agora)/1000);
-    document.getElementById('jD').textContent=Math.floor(s/86400);
-    document.getElementById('jH').textContent=dois(Math.floor(s%86400/3600));
-    document.getElementById('jM').textContent=dois(Math.floor(s%3600/60));
-    document.getElementById('jS').textContent=dois(s%60);
-    document.getElementById('jorLbl').textContent=m.lbl;
-    document.getElementById('jorQuando').textContent=m.q;
-  }
-  tick();setInterval(tick,1000);
 })();
 </script>
 </body>
