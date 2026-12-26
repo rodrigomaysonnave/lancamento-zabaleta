@@ -22,7 +22,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}polygon{fill:transparent;cu
 nav{display:grid;grid-template-columns:repeat(6,1fr);margin:0 34px 24px;border-top:1px solid var(--linha)}
 nav button{text-align:left;padding:14px 14px 10px;border-top:3px solid transparent;margin-top:-2px;transition:.25s;min-width:0}
 nav strong{display:block;font:400 25px/1.15 var(--serif);color:var(--vinho)}nav span{display:block;font-size:15px}nav button.on{border-color:var(--vinho);background:rgba(255,253,250,.65)}
-#acoes,#gire{display:none}
+#gire{display:none}
 /* visita */
 #visita{position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:auto 1fr;background:#efe9e1;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}#visita.on{visibility:visible;opacity:1;transition:opacity .4s}
 #barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px;padding-top:max(6px,env(safe-area-inset-top))}
@@ -34,17 +34,18 @@ iframe{width:100%;height:100%;border:0;background:#ddd3c6}
 @media (max-aspect-ratio:1/1){
  header{padding:14px 18px 0;gap:14px}header img{height:62px}h1{font-size:25px}header p{font-size:15px}
  .pino b{width:38px;height:38px;font-size:19px}.pino::after{height:13px}
- nav{margin:0 14px;grid-template-columns:repeat(6,1fr)}nav button{padding:9px 0 7px;text-align:center}nav strong{font-size:22px}nav strong i,nav span{display:none}
- #acoes{display:flex;gap:8px;margin:0 14px max(14px,env(safe-area-inset-bottom))}#entrar{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:64px;border-radius:6px;background:var(--vinho);color:#fff;text-align:left}#entrar[disabled]{background:none;color:var(--tinta);justify-content:center;cursor:default}#oculos{display:grid;place-items:center;align-content:center;gap:1px;width:92px;border:1.5px solid var(--vinho);border-radius:6px;color:var(--vinho);font-weight:600;font-size:14px;line-height:1.2}#oculos svg{position:static;width:32px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}#oculos[hidden]{display:none}#entrar em{font-style:normal;font-weight:600;white-space:nowrap}
+ nav{margin:0 14px max(14px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr)}nav button{padding:9px 6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}nav button:nth-child(n+4){border-top:1px solid var(--linha);margin-top:0}nav strong{font-size:21px}nav span{font-size:13px;line-height:1.3}
 }
 @media (max-aspect-ratio:1/1) and (max-width:420px){#volta span{display:none}#troca{flex:1;justify-content:space-between}}
 @media (max-height:640px) and (min-aspect-ratio:1/1){header{padding:10px 20px 0}header img{height:52px}h1{font-size:24px}nav{margin:0 20px 8px}nav button{padding:7px 4px 4px}nav strong{font-size:19px}nav span{font-size:13px;white-space:nowrap}.pino b{width:36px;height:36px;font-size:18px}.pino::after{height:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 nav strong i{font-style:normal}
+/* no celular o tour ocupa a tela toda: quem volta ao pavimento é a casinha dentro dele */
+@media (max-width:720px),(max-height:480px){#visita{grid-template-rows:1fr}#barra{display:none}}
 </style></head><body>
 <header><img src="img/logo.webp" alt="Zabaleta Milano"><div><h1>Pavimento tipo</h1><p>Do 5º ao 15º andar. Escolha um apartamento.</p></div></header>
 <main id="area"><div id="palco"></div></main>
-<div><nav id="lista" aria-label="Apartamentos"></nav><div id="acoes"><button id="entrar" disabled></button><button id="oculos" hidden><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 5h20v11h-6.2l-1.9-3.2h-3.8L8.2 16H2z"/><circle cx="7" cy="10.3" r="1.9"/><circle cx="17" cy="10.3" r="1.9"/></svg>Óculos VR</button></div></div>
+<div><nav id="lista" aria-label="Apartamentos"></nav></div>
 <section id="visita" aria-label="Tour do apartamento"><div id="barra"><button id="volta" aria-label="Voltar ao pavimento"><svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg><span>Pavimento</span></button><div id="troca"></div></div><div id="gire"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M18.5 11v2M8 3.5c3-1.3 6-1 8.5.6M16.7 1.8v2.5h-2.5"/></svg><p>Vire o celular de lado<br>e encaixe nos óculos.</p><button>Sair dos óculos</button></div></section>
 <script src="dados.js"></script>
 <script>
@@ -57,10 +58,10 @@ const APTOS=[
  {n:5,area:'129,81 m²',quartos:'2 suítes, 1 dormitório',projeto:'zabaleta-milano-final-05'},
  {n:6,area:'111,91 m²',quartos:'1 suíte, 2 dormitórios',projeto:'zabaleta-milano-final-06'}]
 const LOCAL=!/[?&]publicado\b/.test(location.search)&&(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname))
-const $=s=>document.querySelector(s),palco=$('#palco'),area=$('#area'),lista=$('#lista'),entrar=$('#entrar'),visita=$('#visita'),troca=$('#troca'),N=n=>'0'+n
-const emPe=matchMedia('(max-aspect-ratio:1/1)'),mouse=matchMedia('(hover:hover) and (pointer:fine)')
+const $=s=>document.querySelector(s),palco=$('#palco'),area=$('#area'),lista=$('#lista'),visita=$('#visita'),troca=$('#troca'),N=n=>'0'+n
+const emPe=matchMedia('(max-aspect-ratio:1/1)')
 let sel=0,quadro=null,V
-const url=a=>LOCAL?`http://localhost:8360/ver/${a.projeto}`:`final-${N(a.n)}/`
+const url=a=>LOCAL?`http://localhost:8360/ver/${a.projeto}?menu`:`final-${N(a.n)}/?menu`
 function monta(){
  const k=emPe.matches?'cel':'desk';V=PLANTA[k];sel=0
  palco.innerHTML=`<img id="base" src="img/${k}.webp" alt="Planta do pavimento tipo em três dimensões" draggable="false">`+V.un.map(u=>`<img class="apto" data-n="${u.n}" src="img/${k}-${u.n}.webp" alt="" style="left:${u.caixa[0]}%;top:${u.caixa[1]}%;width:${u.caixa[2]}%;height:${u.caixa[3]}%">`).join('')+`<svg viewBox="0 0 ${V.w} ${V.h}" aria-hidden="true">`+V.un.map(u=>`<polygon data-n="${u.n}" points="${u.forma}"/>`).join('')+'</svg>'+V.un.map(u=>`<div class="pino" data-n="${u.n}" style="left:${u.pino[0]}%;top:${u.pino[1]}%"><b>${N(u.n)}</b></div>`).join('')
@@ -69,10 +70,9 @@ function monta(){
 function mede(){const r=area.getBoundingClientRect(),e=Math.min(r.width/V.w,r.height/V.h)*(emPe.matches?1.0:1.02);palco.style.width=V.w*e+'px';palco.style.height=V.h*e+'px';palco.style.setProperty('--sobe',-Math.max(5,V.h*e*.013)+'px')}
 function marca(n){
  sel=n;palco.classList.toggle('foco',!!n);document.querySelectorAll('.apto,.pino,#lista button').forEach(e=>e.classList.toggle('on',+e.dataset.n===n))
- const a=APTOS[n-1];oculos.hidden=!a;entrar.disabled=!a;entrar.innerHTML=a?`<span>Final ${N(n)}, ${a.area}<br>${a.quartos}</span><em>Entrar</em>`:'<span>Toque em um apartamento</span>'
 }
-// óculos: o tour já tem o modo de tela dividida; o menu pede sensor e tela cheia no toque, esconde a barra e aciona o botão dele
-const oculos=$('#oculos');let querVr=false,vigia,espera
+// óculos: o botão fica no tour; aqui a barra some e, com o celular em pé, aparece o aviso de virar
+let vigia,espera
 const dePe=matchMedia('(orientation:portrait)')
 function vr(on){
  if(on===visita.classList.contains('vr'))return
@@ -83,7 +83,6 @@ function ligaTour(q){
  const olha=()=>{const on=d.body.classList.contains('oculos')
   if(on&&dePe.matches&&!document.documentElement.requestFullscreen){d.getElementById('sairVr').click();return prepara(q)}   // iPhone em pé: espera virar, senão a mira anda sozinha
   if(!espera)vr(on)};vigia=new MutationObserver(olha);vigia.observe(d.body,{attributes:true,attributeFilter:['class']})
- if(querVr){querVr=false;prepara(q)}
 }
 // ordem: responde o áudio, vira o celular, entram os óculos
 function prepara(q){
@@ -91,25 +90,25 @@ function prepara(q){
   if(dePe.matches)return vr(true);para();d.getElementById('bOculos').click()},150)
 }
 function para(){clearInterval(espera);espera=0}
-oculos.onclick=async()=>{const n=sel;if(!n)return;querVr=true
- const s=window.DeviceOrientationEvent?.requestPermission?.().catch(()=>{});document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});await s;abre(n)}
 $('#gire button').onclick=()=>{para();try{quadro.contentDocument.getElementById('sairVr').click()}catch{}vr(false)}
 function abre(n,hist=true){
  const a=APTOS[n-1],u=V.un[n-1];palco.style.transformOrigin=`${u.pino[0]}% ${u.pino[1]}%`;palco.style.transform='scale(2.1)'
  quadro?.remove();quadro=document.createElement('iframe');quadro.title='Tour do Final '+N(n);quadro.allow='fullscreen; autoplay; gyroscope; accelerometer; magnetometer; clipboard-write; web-share';quadro.src=url(a);const q=quadro;q.onload=()=>ligaTour(q);visita.append(q)
  troca.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));visita.classList.add('on');if(hist)history.pushState({n},'','#final-'+N(n))
 }
-function fecha(){querVr=false;para();vigia?.disconnect();vr(false);visita.classList.remove('on');palco.style.transform='';palco.style.transformOrigin='';const q=quadro;quadro=null;setTimeout(()=>q?.remove(),400)}
+function fecha(){para();vigia?.disconnect();vr(false);visita.classList.remove('on');palco.style.transform='';palco.style.transformOrigin='';const q=quadro;quadro=null;setTimeout(()=>q?.remove(),400)}
 lista.innerHTML=APTOS.map(a=>`<button data-n="${a.n}" aria-label="Final ${N(a.n)}, ${a.area}, ${a.quartos}"><strong><i>Final </i>${N(a.n)}</strong><span>${a.area}</span><span>${a.quartos}</span></button>`).join('')
 troca.innerHTML=APTOS.map(a=>`<button data-n="${a.n}" aria-label="Ir para o Final ${N(a.n)}">${N(a.n)}</button>`).join('')
 const alvo=e=>+(e.target.closest('[data-n]')?.dataset.n||0)
 for(const z of[palco,lista]){
  z.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')marca(alvo(e))});z.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')marca(0)})
- z.addEventListener('click',e=>{const n=alvo(e);if(!n)return marca(0);mouse.matches||(sel===n&&!emPe.matches)?abre(n):marca(n)})
+ z.addEventListener('click',e=>{const n=alvo(e);marca(n);if(n)abre(n)})
 }
 lista.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))marca(alvo(e))})
-entrar.onclick=()=>sel&&abre(sel);troca.onclick=e=>{const n=alvo(e);if(n)abre(n)}
-$('#volta').onclick=()=>{history.pushState(null,'',location.pathname+location.search);fecha()}
+troca.onclick=e=>{const n=alvo(e);if(n)abre(n)}
+const volta=()=>{history.pushState(null,'',location.pathname+location.search);fecha();marca(0)}
+$('#volta').onclick=volta
+addEventListener('message',e=>{if(e.data==='tour360:pavimento'&&quadro&&e.source===quadro.contentWindow)volta()})
 addEventListener('popstate',()=>{const n=+(location.hash.match(/^#final-0([1-6])$/)||[])[1];n?abre(n,false):fecha()})
 addEventListener('resize',mede);emPe.addEventListener('change',monta);monta();new ResizeObserver(mede).observe(area)
 if(/^#final-0[1-6]$/.test(location.hash))abre(+location.hash.slice(-1),false)

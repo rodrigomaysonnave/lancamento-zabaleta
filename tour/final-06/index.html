@@ -86,7 +86,7 @@ button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline
 #marca{left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));padding:10px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 188px)}body:has(#bSom:not([hidden])) #marca{max-width:calc(100vw - 240px)}
 #marca img{height:42px;width:auto;flex:none}#marca div{min-width:0}#marca strong{display:block;font-size:15px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#marca span{font-size:13px;color:var(--fraco);display:block;line-height:1.1}
 #botoes{right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px}
-.ic{width:44px;height:44px;border:0;display:grid;place-items:center;cursor:pointer;border-radius:12px}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ic.on .sem,#bSom:not(.on) .com{display:none}.ic.on{background:var(--v-cor);color:#fff}
+.ic{width:44px;height:44px;border:0;display:grid;place-items:center;cursor:pointer;border-radius:12px}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ic.on .sem,#bSom:not(.on) .com,#bLuz.noite .lua,#bLuz:not(.noite) .sol{display:none}.ic.on{background:var(--v-cor);color:#fff}
 #pe{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:12px;pointer-events:none}#pe>*{pointer-events:auto}
 #fita{flex:0 1 auto;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:8px;scrollbar-width:thin;scrollbar-color:var(--fraco) transparent}
 #fita button{flex:none;width:118px;padding:0;border:0;background:none;cursor:pointer;text-align:left;border-radius:8px}
@@ -102,6 +102,10 @@ button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline
 @media(max-width:720px),(max-height:480px){.ic{width:38px;height:38px;border-radius:10px}.ic svg{width:18px;height:18px}}
 @media(max-width:600px){#marca,body:has(#bSom:not([hidden])) #marca{top:calc(max(16px,env(safe-area-inset-top)) + 46px);max-width:calc(100vw - 32px)!important;padding:6px 14px 6px 8px}}
 @media(max-width:350px){#botoes{gap:3px}}
+#bCasa{display:none;position:fixed;z-index:6;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));background:var(--v-cor);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media(max-width:720px),(max-height:480px){body.casa #bCasa{display:grid;width:44px;height:38px}body.casa #bCasa svg{width:22px;height:22px}body.casa #botoes{gap:5px}}
+@media(min-width:601px) and (max-width:720px),(min-width:601px) and (max-height:480px){body.casa #marca{left:calc(max(16px,env(safe-area-inset-left)) + 52px);max-width:calc(100vw - 400px)!important}}
+@media(max-width:379px){body.casa #botoes{gap:2px}body.casa #botoes .ic{width:36px}body.casa #bCasa{left:max(10px,env(safe-area-inset-left));width:40px}body.casa #botoes{right:max(10px,env(safe-area-inset-right))}}
 @media(max-height:480px){#pe{flex-wrap:nowrap}#fita{flex-basis:0}#fita img{height:40px}#mapa{--lado:28dvh}}
 #mapa .p-nome{max-width:none;width:max-content;position:relative;left:50%;translate:-50% 0;margin-left:0;margin-right:0}@media(max-width:720px),(max-height:480px){#mapa .p-nome{font-size:11px;padding:5px 9px}}
 #recado{display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);margin:0}#recado button{flex:none;border:0;border-radius:9px;background:var(--v-cor);color:#fff;font-weight:600;padding:11px 16px;min-height:44px;cursor:pointer}
@@ -130,12 +134,14 @@ body.oculos .ui,body.oculos #mapa,body.oculos .v-camada,body.oculos #palco>svg,b
 </style></head><body>
 <main id="palco"></main>
 <div id="marca" class="ui vidro"><img id="logo" alt="Maysonnave Imóveis" hidden><div><strong id="nome"></strong><span id="onde" aria-live="polite"></span></div></div>
+<button type="button" class="ic ui" id="bCasa" data-fora-visor aria-label="Voltar ao pavimento" title="Pavimento"><svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></button>
 <div id="botoes" class="ui">
 <button class="ic vidro" id="bMapa" aria-label="Planta" title="Planta"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h7V4M11 15v5M11 15h4M19 11h-4"/></svg></button>
 <button class="ic vidro" id="bSom" aria-label="Som" title="Som" hidden><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="com" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="sem" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <button class="ic vidro" id="bMove" aria-label="Mover com o celular" title="Mover com o celular" hidden><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6M11 18h2"/></svg></button>
 <button class="ic vidro" id="bOculos" aria-label="Óculos de realidade virtual" title="Óculos de realidade virtual" hidden><svg viewBox="0 0 24 24"><path d="M3 8h18v8h-6l-1.5-2.5h-3L9 16H3z"/><circle cx="7.5" cy="12" r="1.5"/><circle cx="16.5" cy="12" r="1.5"/></svg></button>
 <button class="ic vidro" id="bComp" aria-label="Antes e depois" title="Antes e depois" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 2v20"/><path d="M6.5 9.5l-1.5 2.5 1.5 2.5M17.5 9.5l1.5 2.5-1.5 2.5"/></svg></button>
+<button class="ic vidro" id="bLuz" aria-label="Ver de noite" title="Ver de noite" hidden><svg viewBox="0 0 24 24"><path class="lua" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path class="sol" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 <button class="ic vidro" id="bParte" aria-label="Compartilhar" title="Compartilhar" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
 <button class="ic vidro" id="bGiro" aria-label="Girar sozinho" title="Girar sozinho"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button>
 <button class="ic vidro" id="bTela" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
@@ -280,11 +286,11 @@ class Visor {
 
   // ── dados ──
   carregar(tour) {
-    const antes = new Map((this.tour?.cenas || []).map(c => [c.id, c.arquivo]))
+    const antes = new Map((this.tour?.cenas || []).map(c => [c.id, c])), foto = c => this.escura(c) ? c.comparar.arquivo : c.arquivo
     this.tour = tour; this.pintarChao()
     // foto trocada no mesmo ambiente: joga fora a imagem antiga
-    const trocou = c => antes.has(c.id) && antes.get(c.id) !== c.arquivo
-    for (const c of tour.cenas.filter(trocou)) for (const m of [this.texturas, this.previas]) { m.get(c.id)?.then(t => this.gl.deleteTexture(t), () => {}); m.delete(c.id) }
+    const trocou = c => antes.has(c.id) && foto(antes.get(c.id)) !== foto(c), mudou = c => antes.has(c.id) && (antes.get(c.id).arquivo !== c.arquivo || antes.get(c.id).comparar?.arquivo !== c.comparar?.arquivo)
+    for (const c of tour.cenas.filter(mudou)) for (const m of [this.texturas, this.previas]) for (const k of [c.id, c.id + '~noite']) { m.get(k)?.then(t => this.gl.deleteTexture(t), () => {}); m.delete(k) }
     if (this.cena) { const c = tour.cenas.find(c => c.id === this.cena.id); if (c) { this.cena = c; this.marcas(); if (trocou(c)) this.ir(c.id, { ...this.vista, corte: true }) } else { this.cena = null } }
   }
   // ── logo no chão ── vira um disco de 512 px que o desenho da foto cola no piso, junto com a perspectiva
@@ -310,16 +316,20 @@ class Visor {
     this.gl.uniform4f(a, v('brilho'), v('contraste'), v('saturacao'), v('gama')); this.gl.uniform3f(b, v('temperatura'), v('nitidez'), 1 / Math.min(c?.w || 4096, this.maxTex))
   }
   achar(id) { return this.tour.cenas.find(c => c.id === id) }
+  // dia e noite: com a luz da noite ligada, o ambiente que tem a foto noturna usa ela no lugar da foto do dia
+  escura(c) { return !!this.noite && c?.comparar?.modo === 'luz' }
+  chave(c) { return c.id + (this.escura(c) ? '~noite' : '') }
   endereco(c) {
+    if (this.escura(c)) return window.TOUR_ARQUIVOS?.[c.comparar.arquivo] || this.base + c.comparar.arquivo
     const leve = c.leve && (this.maxTex < c.w || matchMedia('(max-width:820px), (pointer:coarse)').matches)
     const a = leve ? c.leve : c.arquivo
     return window.TOUR_ARQUIVOS?.[a] || this.base + a
   }
   // baixa e decodifica; dá para cancelar se a pessoa já foi para outro ambiente
   async baixar(url, c, antes) {
-    const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; if (!antes) this.baixando.set(c.id, im)
+    const id = this.chave(c), im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; if (!antes) this.baixando.set(id, im)
     im.src = url
-    try { await im.decode(); return im } finally { if (this.baixando.get(c.id) === im) this.baixando.delete(c.id) }
+    try { await im.decode(); return im } finally { if (this.baixando.get(id) === im) this.baixando.delete(id) }
   }
   subir(im) {
     let fonte = im
@@ -333,10 +343,10 @@ class Visor {
     return t
   }
   guardar(mapa, c, f) {
-    const ja = mapa.get(c.id)
-    if (ja) { mapa.delete(c.id); mapa.set(c.id, ja); return ja }
-    const p = f(); mapa.set(c.id, p)
-    p.then(() => { p.pronta = true }, () => { if (mapa.get(c.id) === p) mapa.delete(c.id) })
+    const id = this.chave(c), ja = mapa.get(id)
+    if (ja) { mapa.delete(id); mapa.set(id, ja); return ja }
+    const p = f(); mapa.set(id, p)
+    p.then(() => { p.pronta = true }, () => { if (mapa.get(id) === p) mapa.delete(id) })
     return p
   }
   textura(c) {
@@ -350,7 +360,7 @@ class Visor {
   }
   previa(c) { return this.guardar(this.previas, c, async () => this.subir(await this.baixar(this.base + c.previa, c, true))) }
   podar() {
-    const solta = (mapa, max) => { for (const [id, p] of mapa) { if (mapa.size <= max) break; if (id !== this.cena?.id && id !== this.trans?.de) { mapa.delete(id); p.then(t => this.gl.deleteTexture(t), () => {}) } } }
+    const solta = (mapa, max) => { for (const [id, p] of mapa) { if (mapa.size <= max) break; const amb = id.split('~')[0]; if (amb !== this.cena?.id && amb !== this.trans?.de) { mapa.delete(id); p.then(t => this.gl.deleteTexture(t), () => {}) } } }
     solta(this.texturas, 3); solta(this.previas, 10)
   }
   // quem pediu economia de dados ou está em rede fraca não baixa o que ainda não pediu para ver
@@ -358,12 +368,12 @@ class Visor {
   async adiantar(n) {
     if (this.op.editar || window.TOUR_ARQUIVOS || this.economia) return
     const viz = this.cena.setas.slice(0, 5).map(s => this.achar(s.para)).filter(Boolean)
-    for (const v of viz) if (v.previa) this.previa(v).catch(() => {})
+    for (const v of viz) if (v.previa && !this.escura(v)) this.previa(v).catch(() => {})
     this.podar()
     await new Promise(r => setTimeout(r, 1200))
     for (const v of viz) {
       if (n !== this.pedido) return
-      if (this.texturas.has(v.id)) continue
+      if (this.texturas.has(this.chave(v))) continue
       const im = this.adiantando = new Image(); im.fetchPriority = 'low'
       await new Promise(r => { im.onload = im.onerror = r; im.src = this.endereco(v) })
     }
@@ -416,12 +426,13 @@ class Visor {
     this.destino = id
     // vale sempre o último clique: o que ainda baixa para outro ambiente é cancelado
     if (this.adiantando) { this.adiantando.src = ''; this.adiantando = null }
-    for (const [k, im] of this.baixando) if (k !== id) { this.baixando.delete(k); this.texturas.delete(k); im.src = '' }
+    for (const [k, im] of this.baixando) if (k !== this.chave(c)) { this.baixando.delete(k); this.texturas.delete(k); im.src = '' }
     const espera = setTimeout(() => this.el.classList.add('v-carregando'), 180)
     const parou = () => { clearTimeout(espera); if (n === this.pedido) this.el.classList.remove('v-carregando') }
-    const cheia = this.textura(c)
+    // a prévia pequena é sempre a do dia: de noite espera a foto cheia, para não piscar claro
+    const escura = this.escura(c), previa = c.previa && !escura, cheia = this.textura(c)
     let tex
-    try { tex = await (c.previa && !cheia.pronta ? Promise.any([this.previa(c), cheia]) : cheia) } catch {
+    try { tex = await (previa && !cheia.pronta ? Promise.any([this.previa(c), cheia]) : cheia) } catch {
       parou()
       if (n === this.pedido) { this.destino = this.cena?.id; this.avisar('erro', 'Não consegui abrir a foto de ' + c.nome + '.', () => this.ir(id, o)) }
       return
@@ -441,14 +452,38 @@ class Visor {
     this.marcas(); this.sujo = true; this.podar(); this.avisar('cena', this.cena, de); if (de?.id !== this.cena.id) this.entrarTv()
     // a foto cheia entra por cima da prévia, no mesmo enquadramento
     const refinar = async (p, vez) => {
-      try { const t = await p; if (n !== this.pedido) return; this.texA = t; this.sujo = true; this.podar(); parou(); this.avisar('nitida', this.cena); this.adiantar(n) } catch {
+      try { const t = await p; if (n !== this.pedido) return; this.texA = t; this.sujo = true; this.podar(); parou(); this.avisar('nitida', this.cena); this.adiantar(n); if (escura !== this.escura(c)) this.acender() } catch {
         if (n !== this.pedido) return
         if (vez) return new Promise(r => setTimeout(r, 2500)).then(() => { if (n === this.pedido) return refinar(this.textura(c), 0) })
         parou(); this.avisar('erro', 'A foto de ' + c.nome + ' ficou em baixa definição.', () => { this.el.classList.add('v-carregando'); refinar(this.textura(c), 0) })
       }
     }
-    refinar(cheia, c.previa ? 1 : 0)
+    refinar(cheia, previa ? 1 : 0)
   }
+  // dia e noite: a luz vale para o tour inteiro; o ambiente aberto se dissolve de uma foto na outra, com a pessoa livre para olhar em volta
+  luz(noite) {
+    if (!!noite === !!this.noite) return
+    this.noite = !!noite; this.avisar('luz', this.noite); this.acender()
+  }
+  async acender() {
+    const c = this.cena, n = this.pedido, e = this.escura(c)
+    // no meio da ida para outro ambiente, quem acerta a luz é a chegada
+    if (c?.comparar?.modo !== 'luz' || this.destino !== c.id) return
+    const vale = () => n === this.pedido && e === this.escura(c), espera = setTimeout(() => { if (vale()) this.el.classList.add('v-carregando') }, 180)
+    let tex
+    try { tex = await this.textura(c) } catch { if (vale()) { this.noite = !this.noite; this.avisar('luz', this.noite); this.avisar('erro', 'Não consegui abrir a outra foto deste ambiente.') } }
+    clearTimeout(espera); if (n === this.pedido) this.el.classList.remove('v-carregando')
+    if (!tex) return
+    while (vale() && this.trans && !this.trans.luz) await new Promise(r => setTimeout(r, 50))
+    if (!vale() || tex === this.texA) return
+    const r = this.trans, dur = 2000
+    // mudou de ideia no meio: volta do ponto em que está
+    const k = r?.luz && r.tex === tex ? 1 - lim((performance.now() - (r.t0 ?? performance.now())) / dur, 0, 1) : 0
+    this.trans = this.calmo ? null : { t0: k ? performance.now() - k * dur : null, dur, luz: true, de: c.id, cena: c, tex: this.texA }
+    this.texA = tex; this.sujo = true; this.podar()
+  }
+  // andando de um ambiente a outro (a troca de luz não conta: nela as setas e os vídeos continuam no lugar)
+  get andando() { return !!this.trans && !this.trans.luz }
   // abertura em pequeno planeta: começa vendo o ambiente de cima, como um globo, e mergulha até a vista inicial
   async planeta(ms = 3200) {
     if (this.calmo || !this.cena) return
@@ -468,7 +503,7 @@ class Visor {
   }
   // antes e depois: baixa a outra foto do ambiente e mostra à esquerda da cortina
   async comparar(sim) {
-    const c = this.cena, k = sim && c?.comparar, velho = this.compara
+    const c = this.cena, k = sim && c?.comparar?.modo !== 'luz' && c?.comparar, velho = this.compara
     if (!k) { if (velho?.tex) this.gl.deleteTexture(velho.tex); this.compara = null; this.sujo = true; if (velho) this.avisar('comparar', false); return false }
     const url = window.TOUR_ARQUIVOS?.[k.arquivo] || this.base + k.arquivo
     if (velho?.url === url && velho.tex) { velho.cena = c.id; return true }
@@ -687,7 +722,7 @@ class Visor {
     }
   }
   posicionar() {
-    const m = this.base3(this.vista), t = this.tans(), W = this.el.clientWidth, H = this.el.clientHeight, some = !!this.trans; this.camada.style.setProperty('--fone', this.fone ? .8 : 1); this.camada.style.setProperty('--fonte', (this.tour.config?.fonteSeta || 100) / 100)
+    const m = this.base3(this.vista), t = this.tans(), W = this.el.clientWidth, H = this.el.clientHeight, some = this.andando; this.camada.style.setProperty('--fone', this.fone ? .8 : 1); this.camada.style.setProperty('--fonte', (this.tour.config?.fonteSeta || 100) / 100)
     this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`); this.svg.style.opacity = this.camada.style.opacity = this.paredes.style.opacity = some ? 0 : 1
     if (this.trilho) {
       const ps = this.itens.filter(i => i.tipo === 'parada'); let cam = ''
@@ -802,9 +837,10 @@ class Visor {
       this.sujo = true
     } else if (Math.hypot(...this.vel) > .002) {
       if (!this.el.classList.contains('v-puxando')) { this.vista.yaw += this.vel[0] * dt; this.vista.pitch += this.vel[1] * dt; this.limitar(); const f = Math.exp(-dt / 190); this.vel = this.vel.map(v => v * f); this.sujo = true }
-    } else if (this.giro && !this.trans) { this.vista.yaw = ang(this.vista.yaw + dt * .005); this.sujo = true }
-    const nev = !this.trans && this.texA ? this.mascara(this.cena) : null, luz = !this.trans && this.texA ? this.mascara(this.cena, 'luzes') : null
-    if (this.trans) { this.sujo = true; this.neveDe = null }
+    } else if (this.giro && !this.andando) { this.vista.yaw = ang(this.vista.yaw + dt * .005); this.sujo = true }
+    const nev = !this.andando && this.texA ? this.mascara(this.cena) : null, luz = !this.andando && this.texA ? this.mascara(this.cena, 'luzes') : null
+    if (this.trans) this.sujo = true
+    if (this.andando) this.neveDe = null
     if ((nev || luz) && !this.calmo && t - (this.tn || 0) > 30) this.sujo = true
     if (!this.sujo || !this.texA || !this.cena) return
     this.sujo = false
@@ -816,7 +852,7 @@ class Visor {
     if (this.trans) {
       const r = this.trans; r.t0 ??= t
       const k = lim((t - r.t0) / r.dur, 0, 1), s = macio(k)
-      let va = r.vista; m = s
+      let va = r.luz ? this.vista : r.vista; m = s
       if (r.anda) {
         // vira para a passagem, levanta o olhar e anda em linha reta; as duas fotos se movem juntas e trocam no meio do caminho
         const ms = t - r.t0, k = lim(ms / r.andar, 0, 1), vira = macio(lim(k / .6, 0, 1)), solta = pouso(lim((ms - r.andar * .4) / r.virar, 0, 1)), reto = lim(r.vista.pitch, -6, 3), v = this.vista, rb = r.ida + r.giro
@@ -1224,7 +1260,12 @@ for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,x=>{
 // o navegador só libera o som depois de um toque: a pergunta vem antes e a abertura (pequeno planeta, passeio) espera a resposta
 let soltaEntrada;const escolha=new Promise(r=>soltaEntrada=r)
 const semEntrada=()=>{$('entrada').hidden=true;soltaEntrada()}
-if(som.tem&&T.musica?.inicio!=='botao'){$('entrada').hidden=false;$('nomeEntrada').textContent=T.nome;if(!$('logo').hidden){$('logoEntrada').src=$('logo').src;$('logoEntrada').hidden=false};setTimeout(()=>$('comSom').focus(),50)}else soltaEntrada()
+// aberto pelo menu do pavimento (?menu): a casinha volta para ele, e o toque que escolheu o apartamento já vale como sim para o som.
+// Onde o navegador não aceita esse toque (iPhone), o som entra no primeiro toque dentro do tour
+const doMenu=parent!==window&&new URLSearchParams(location.search).has('menu')
+if(doMenu){document.body.classList.add('casa');$('bCasa').onclick=()=>parent.postMessage('tour360:pavimento','*');soltaEntrada()
+ if(som.tem&&T.musica?.inicio!=='botao'){let foi=false;visor.on('cena',()=>{if(foi||quisSom)return;foi=quisSom=true;som.ligar(true);tvComSom()})}}
+else if(som.tem&&T.musica?.inicio!=='botao'){$('entrada').hidden=false;$('nomeEntrada').textContent=T.nome;if(!$('logo').hidden){$('logoEntrada').src=$('logo').src;$('logoEntrada').hidden=false};setTimeout(()=>$('comSom').focus(),50)}else soltaEntrada()
 $('comSom').onclick=()=>{quisSom=true;som.ligar(true);tvComSom();som.acordar();semEntrada()};$('semSom').onclick=()=>{quisSom=true;semEntrada()}
 // passeio automático
 const TOCAR='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',PAUSA='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>'
@@ -1298,7 +1339,10 @@ const cort=$('cortina'),pegador=cort.querySelector('button')
 const poeCortina=k=>{k=Math.min(.97,Math.max(.03,k));cort.style.setProperty('--x',k*100+'%');visor.cortina(k)}
 $('bComp').onclick=()=>visor.comparar(!visor.compara)
 visor.on('comparar',on=>{const k=visor.cena?.comparar;cort.hidden=!on;$('bComp').classList.toggle('on',on);$('bComp').setAttribute('aria-pressed',on);if(on&&k){cort.querySelector('.ant').textContent=k.rotulo;cort.querySelector('.dep').textContent=k.rotuloAtual;poeCortina(visor.compara?.corte??.5)}})
-visor.on('cena',c=>{$('bComp').hidden=!c.comparar})
+visor.on('cena',c=>{const luz=c.comparar?.modo==='luz';$('bComp').hidden=!c.comparar||luz;$('bLuz').hidden=!luz})
+// dia e noite: o botão mostra para onde vai (lua de dia, sol de noite)
+$('bLuz').onclick=()=>visor.luz(!visor.noite)
+visor.on('luz',n=>{const b=$('bLuz'),t=n?'Ver de dia':'Ver de noite';b.classList.toggle('noite',n);b.title=t;b.setAttribute('aria-label',t)})
 pegador.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pegador.setPointerCapture(e.pointerId);const m=ev=>poeCortina(ev.clientX/innerWidth),f=()=>{pegador.removeEventListener('pointermove',m);pegador.removeEventListener('pointerup',f);pegador.removeEventListener('pointercancel',f)};pegador.addEventListener('pointermove',m);pegador.addEventListener('pointerup',f);pegador.addEventListener('pointercancel',f)})
 pegador.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(d){e.preventDefault();poeCortina((visor.compara?.corte??.5)+d)}})
 // tocar no chão anda até a seta que fica daquele lado
@@ -1315,7 +1359,7 @@ $('bOculos').hidden=$('bMove').hidden;$('bOculos').onclick=()=>ligarVr(true)
 $('vr').addEventListener('click',e=>{if(e.target===$('sairVr'))return;const b=$('sairVr');b.hidden=false;clearTimeout(b.t);b.t=setTimeout(()=>b.hidden=true,3000)});$('sairVr').onclick=()=>ligarVr(false)
 // compartilhar: no celular abre o WhatsApp e os outros apps; no computador copia o link
 $('bParte').hidden=!/^https?:$/.test(location.protocol)
-$('bParte').onclick=async()=>{const u=location.origin+location.pathname+location.search
+$('bParte').onclick=async()=>{const u=location.origin+location.pathname+location.search.replace(/^\?menu\b=?&?/,'?').replace(/^\?$/,'')
  if(navigator.share){try{await navigator.share({title:T.nome,text:T.nome,url:u})}catch{}return}
  try{await navigator.clipboard.writeText(u);const r=$('recado');r.firstChild.textContent='Link copiado';r.lastChild.hidden=true;r.hidden=false;setTimeout(()=>{r.hidden=true;r.lastChild.hidden=false},2200)}catch{prompt('Copie o link:',u)}}
 new ResizeObserver(()=>{$('marca').style.maxWidth=`calc(100vw - ${$('botoes').offsetWidth+48}px)`}).observe($('botoes'))
