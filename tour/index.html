@@ -111,8 +111,6 @@ lista.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))marca
 entrar.onclick=()=>sel&&abre(sel);troca.onclick=e=>{const n=alvo(e);if(n)abre(n)}
 $('#volta').onclick=()=>{history.pushState(null,'',location.pathname+location.search);fecha()}
 addEventListener('popstate',()=>{const n=+(location.hash.match(/^#final-0([1-6])$/)||[])[1];n?abre(n,false):fecha()})
-area.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||visita.classList.contains('on'))return;const r=area.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;palco.style.transform=`rotateX(${-y*5}deg) rotateY(${x*5}deg)`})
-area.addEventListener('pointerleave',()=>{if(!visita.classList.contains('on'))palco.style.transform=''})
 addEventListener('resize',mede);emPe.addEventListener('change',monta);monta();new ResizeObserver(mede).observe(area)
 if(/^#final-0[1-6]$/.test(location.hash))abre(+location.hash.slice(-1),false)
 </script></body></html>
