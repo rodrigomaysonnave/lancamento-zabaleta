@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-tema="mays"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zabaleta Milano 03</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2c2416"><meta property="og:title" content="Zabaleta Milano 03"><meta property="og:type" content="website"><meta property="og:image" content="https://zabaletamilano.net/tour/final-03/mini/c2.jpg">
+<title>Zabaleta Milano 03</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2c2416"><meta property="og:title" content="Zabaleta Milano 03"><meta property="og:type" content="website"><meta property="og:image" content="https://zabaletamilano.net/tour/final-03/mini/c1.jpg">
 <style>.visor{position:relative;overflow:hidden;background:#2c2416;touch-action:none;user-select:none;-webkit-user-select:none}
 .visor>canvas,.visor>svg,.v-camada{position:absolute;inset:0;width:100%;height:100%}
 .visor>canvas{cursor:grab;outline:none}.visor>canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--v-luz,#d9bd9a)}
@@ -134,6 +134,7 @@ body.oculos .ui,body.oculos #mapa,body.oculos .v-camada,body.oculos #palco>svg,b
 #entrada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--escuro,#2c2416);color:#fff;text-align:center;padding:24px}#entrada[hidden]{display:none}#entrada>div{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(300px,84vw)}
 #entrada img{height:56px;width:auto;margin:0 auto 18px;filter:brightness(0) invert(1)}#entrada strong{font:600 19px/1.25 var(--letra,Inter,system-ui,sans-serif)}#entrada p{margin:0 0 14px;font-size:15px;line-height:1.4;opacity:.8}
 #entrada .par{display:flex;gap:12px}#entrada .par button{flex:1}#entrada button{min-height:54px;border:0;border-radius:14px;font:600 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer}#comSom{background:var(--v-cor,#7d6045);color:#fff}#semSom{background:rgba(245,240,232,.94);color:#2c2416}
+#bVR{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:12;min-height:72px;padding:0 44px;border:0;border-radius:99px;background:var(--v-cor,#7d6045);color:#fff;font:700 24px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}#bVR[hidden]{display:none}
 </style></head><body>
 <main id="palco"></main>
 <div id="marca" class="ui vidro"><img id="logo" alt="Maysonnave Imóveis" hidden><div><strong id="nome"></strong><span id="onde" aria-live="polite"></span></div></div>
@@ -155,7 +156,8 @@ body.oculos .ui,body.oculos #mapa,body.oculos .v-camada,body.oculos #palco>svg,b
 <div id="vr" hidden><div class="olho"></div><div class="olho"></div><button type="button" id="sairVr" hidden>Sair dos óculos</button></div>
 <div id="recado" class="ui vidro" role="alert" hidden><span></span><button type="button">Tentar de novo</button></div>
 <dialog id="cartao"><div class="m"></div><div class="t"><h2></h2><p></p><a target="_blank" rel="noopener" hidden>Abrir</a></div><button id="fechar" class="ic" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
-<script>window.TOUR_ARQUIVOS=null;const DADOS={"tour":{"nome":"Zabaleta Milano 03","inicial":"c2","planta":{"arquivo":"midia/planta-limpa-231d7abd.webp","w":1400,"h":1474},"config":{"whatsapp":"","mensagem":"","autogiro":false,"planeta":false,"logo":true,"menu":false,"alturaCamera":1.6,"estiloSeta":"frente","tamanhoSeta":80,"fonteSeta":100,"nomesSeta":false,"passagem":"caminhar","clicarAndar":true},"cenas":[{"id":"c1","nome":"Entrada","arquivo":"panos/c1.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-15,"pitch":-8,"fov":105},"planta":{"x":0.512,"y":0.753},"setas":[{"id":"s1","para":"c2","yaw":-8.2,"dist":2.4,"alt":1.096},{"id":"s2","para":"c5","yaw":-162.1,"dist":2.3,"chegada":"cena"}],"pontos":[{"id":"p1","tipo":"parede","yaw":-35.4,"pitch":-14.1,"titulo":"Lareira","texto":"","url":"","midia":"midia/fogo-c1-073ae388.mp4","area":[[-41.2,-10.033],[-29.5,-11.563],[-29.5,-18.451],[-41.2,-16.094]],"borda":4}],"previa":"panos/c1-1k.jpg"},{"id":"c2","nome":"Estar","arquivo":"panos/c2.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-55,"pitch":-8,"fov":100},"planta":{"x":0.488,"y":0.595},"setas":[{"id":"s1","para":"c1","yaw":175.7,"dist":2.4,"alt":1.206},{"id":"s2","para":"c3","yaw":96.9,"dist":1.6,"alt":1.33},{"id":"s3","para":"c4","yaw":-80.9,"dist":4.7,"alt":1.01},{"id":"s4","para":"c6","yaw":19.1,"dist":3.4,"alt":1.083}],"pontos":[{"id":"p1","tipo":"parede","yaw":-56.9,"pitch":-23.3,"titulo":"Lareira","texto":"","url":"","midia":"midia/fogo-c2-78248cda.mp4","area":[[-64.9,-14.398],[-48.4,-21.947],[-48.4,-33.309],[-64.9,-22.718]],"borda":4}],"previa":"panos/c2-1k.jpg"},{"id":"c3","nome":"Cozinha","arquivo":"panos/c3.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":60,"pitch":-8,"fov":105},"planta":{"x":0.679,"y":0.61},"setas":[{"id":"s1","para":"c2","yaw":-67.8,"dist":1.3,"alt":1.241},{"id":"s2","para":"c13","yaw":150.8,"dist":1.4,"alt":1.243,"chegada":"cena"}],"pontos":[],"previa":"panos/c3-1k.jpg"},{"id":"c4","nome":"Sacada","arquivo":"panos/c4.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-90,"pitch":-8,"fov":105},"planta":{"x":0.122,"y":0.463},"setas":[{"id":"s1","para":"c2","yaw":124.2,"dist":1.2,"alt":1.357},{"id":"s2","para":"c7","yaw":25.6,"dist":3.5,"alt":1.195}],"pontos":[],"previa":"panos/c4-1k.jpg"},{"id":"c5","nome":"Lavabo","arquivo":"panos/c5.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-115,"pitch":-24,"fov":105},"planta":{"x":0.411,"y":0.881},"setas":[{"id":"s1","para":"c1","yaw":106.1,"dist":1.2,"alt":1.352}],"pontos":[],"previa":"panos/c5-1k.jpg"},{"id":"c6","nome":"Hall íntimo","arquivo":"panos/c6.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":0,"pitch":-8,"fov":105},"planta":{"x":0.549,"y":0.377},"setas":[{"id":"s1","para":"c2","yaw":-164.9,"dist":3.4},{"id":"s2","para":"c7","yaw":-90.9,"dist":1.2,"alt":1.301},{"id":"s3","para":"c11","yaw":2.7,"dist":1.2,"alt":1.256,"entrada":{"yaw":-50,"pitch":-4,"fov":110}},{"id":"s4","para":"c9","yaw":98,"dist":1.2,"alt":1.314}],"pontos":[],"previa":"panos/c6-1k.jpg"},{"id":"c7","nome":"Suíte 01","arquivo":"panos/c7.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-65,"pitch":-8,"fov":105},"planta":{"x":0.383,"y":0.381},"setas":[{"id":"s1","para":"c6","yaw":91.8,"dist":1.8,"alt":1.189},{"id":"s2","para":"c8","yaw":65.4,"dist":1.3,"alt":1.249,"chegada":"cena"},{"id":"s3","para":"c4","yaw":-84.2,"dist":3.5,"alt":0.931}],"pontos":[],"previa":"panos/c7-1k.jpg"},{"id":"c8","nome":"Banheiro suíte 01","arquivo":"panos/c8.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":5,"pitch":-22,"fov":105},"planta":{"x":0.448,"y":0.29},"setas":[{"id":"s1","para":"c7","yaw":166.2,"dist":1.2,"alt":1.324}],"pontos":[],"previa":"panos/c8-1k.jpg"},{"id":"c9","nome":"Suíte 02","arquivo":"panos/c9.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":105,"pitch":-8,"fov":105},"planta":{"x":0.676,"y":0.361},"setas":[{"id":"s1","para":"c6","yaw":-104.5,"dist":1.3,"alt":1.322},{"id":"s2","para":"c10","yaw":35.6,"dist":1.2,"chegada":"cena"}],"pontos":[],"previa":"panos/c9-1k.jpg"},{"id":"c10","nome":"Banheiro suíte 02","arquivo":"panos/c10.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":20,"pitch":-24,"fov":105},"planta":{"x":0.74,"y":0.27},"setas":[{"id":"s1","para":"c9","yaw":-156.1,"dist":1.2,"alt":1.328}],"pontos":[],"previa":"panos/c10-1k.jpg"},{"id":"c11","nome":"Suíte master","arquivo":"panos/c11.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-50,"pitch":-8,"fov":105},"planta":{"x":0.514,"y":0.17},"setas":[{"id":"s1","para":"c6","yaw":167.8,"dist":2.6},{"id":"s2","para":"c12","yaw":67.8,"dist":3.8,"alt":0.958,"chegada":"cena"}],"pontos":[],"previa":"panos/c11-1k.jpg"},{"id":"c12","nome":"Banheiro master","arquivo":"panos/c12.jpg","w":2816,"h":1408,"norte":-2,"vista":{"yaw":75,"pitch":-20,"fov":105},"planta":{"x":0.726,"y":0.114},"setas":[{"id":"s1","para":"c11","yaw":-90.1,"dist":1.2,"alt":1.207}],"pontos":[],"previa":"panos/c12-1k.jpg"},{"id":"c13","nome":"Área de serviço","arquivo":"panos/c13.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":115,"pitch":-16,"fov":105},"planta":{"x":0.775,"y":0.816},"setas":[{"id":"s1","para":"c3","yaw":-21.3,"dist":1.9,"alt":1.337}],"pontos":[],"previa":"panos/c13-1k.jpg"}]},"base":"","logo":"midia/logo.png"};</script>
+<script>window.TOUR_ARQUIVOS=null;const DADOS={"tour":{"nome":"Zabaleta Milano 03","inicial":"c1","planta":{"arquivo":"midia/planta-limpa-231d7abd.webp","w":1400,"h":1474},"config":{"whatsapp":"","mensagem":"","autogiro":false,"planeta":false,"logo":true,"menu":false,"alturaCamera":1.6,"estiloSeta":"frente","tamanhoSeta":80,"fonteSeta":100,"nomesSeta":false,"passagem":"caminhar","clicarAndar":true},"cenas":[{"id":"c1","nome":"Entrada","arquivo":"panos/c1.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-15,"pitch":-8,"fov":105},"planta":{"x":0.512,"y":0.753},"setas":[{"id":"s1","para":"c2","yaw":-8.2,"dist":2.4,"alt":1.096,"entrada":{"yaw":-105.3,"pitch":-8.977,"fov":110}},{"id":"s2","para":"c5","yaw":-161.2,"dist":2.3,"alt":1.022,"entrada":{"yaw":-117.4,"pitch":-24.792,"fov":110}}],"pontos":[{"id":"p1","tipo":"parede","yaw":-35.4,"pitch":-14.1,"titulo":"Lareira","texto":"","url":"","midia":"midia/fogo-c1-073ae388.mp4","area":[[-41.2,-10.033],[-29.5,-11.563],[-29.5,-18.451],[-41.2,-16.094]],"borda":4}],"previa":"panos/c1-1k.jpg"},{"id":"c2","nome":"Estar","arquivo":"panos/c2.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-55,"pitch":-8,"fov":100},"planta":{"x":0.488,"y":0.595},"setas":[{"id":"s1","para":"c1","yaw":175.7,"dist":2.4,"alt":1.206,"entrada":{"yaw":-167.6,"pitch":-3.066,"fov":110}},{"id":"s2","para":"c3","yaw":96.9,"dist":1.6,"alt":1.33,"entrada":{"yaw":153.5,"pitch":-7.698,"fov":110}},{"id":"s3","para":"c4","yaw":-80.9,"dist":4.7,"alt":1.01,"entrada":{"yaw":-136,"pitch":-16.552,"fov":110}},{"id":"s4","para":"c6","yaw":19.1,"dist":3.4,"alt":1.083,"entrada":{"yaw":-95.8,"pitch":-3.481,"fov":110}}],"pontos":[{"id":"p1","tipo":"parede","yaw":-56.9,"pitch":-23.3,"titulo":"Lareira","texto":"","url":"","midia":"midia/fogo-c2-78248cda.mp4","area":[[-64.9,-14.398],[-48.4,-21.947],[-48.4,-33.309],[-64.9,-22.718]],"borda":4}],"previa":"panos/c2-1k.jpg"},{"id":"c3","nome":"Cozinha","arquivo":"panos/c3.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":60,"pitch":-8,"fov":105},"planta":{"x":0.679,"y":0.61},"setas":[{"id":"s1","para":"c2","yaw":-67.8,"dist":1.3,"alt":1.241,"entrada":{"yaw":19.5,"pitch":-0.887,"fov":110}},{"id":"s2","para":"c13","yaw":150.8,"dist":1.4,"alt":1.243,"entrada":{"yaw":115,"pitch":-16.025,"fov":110}}],"pontos":[],"previa":"panos/c3-1k.jpg"},{"id":"c4","nome":"Sacada","arquivo":"panos/c4.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-90,"pitch":-8,"fov":105},"planta":{"x":0.122,"y":0.463},"setas":[{"id":"s1","para":"c2","yaw":127,"dist":1.2,"alt":1.375,"entrada":{"yaw":108.2,"pitch":-8.279,"fov":110}}],"pontos":[],"previa":"panos/c4-1k.jpg"},{"id":"c5","nome":"Lavabo","arquivo":"panos/c5.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-115,"pitch":-24,"fov":105},"planta":{"x":0.411,"y":0.881},"setas":[{"id":"s1","para":"c1","yaw":106.8,"dist":1.2,"alt":1.24,"tam":90,"gira":270,"entrada":{"yaw":-39,"pitch":-6.452,"fov":110}}],"pontos":[],"previa":"panos/c5-1k.jpg"},{"id":"c6","nome":"Hall íntimo","arquivo":"panos/c6.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":0,"pitch":-8,"fov":105},"planta":{"x":0.549,"y":0.377},"setas":[{"id":"s1","para":"c2","yaw":-173.9,"dist":3.4,"alt":0.983,"entrada":{"yaw":169,"pitch":-6.305,"fov":110}},{"id":"s2","para":"c7","yaw":-93.6,"dist":1.2,"alt":1.278,"tam":100,"entrada":{"yaw":-73.6,"pitch":-2.487,"fov":110}},{"id":"s3","para":"c11","yaw":2.7,"dist":1.2,"alt":1.208,"tam":105,"entrada":{"yaw":-50,"pitch":-4,"fov":110}},{"id":"s4","para":"c9","yaw":97.8,"dist":1.2,"alt":1.202,"tam":100,"entrada":{"yaw":76.6,"pitch":-9.779,"fov":110}}],"pontos":[],"previa":"panos/c6-1k.jpg"},{"id":"c7","nome":"Suíte 01","arquivo":"panos/c7.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-65,"pitch":-8,"fov":105},"planta":{"x":0.383,"y":0.381},"setas":[{"id":"s1","para":"c6","yaw":91.8,"dist":1.8,"alt":1.189,"entrada":{"yaw":91.8,"pitch":-6,"fov":110}},{"id":"s2","para":"c8","yaw":70.1,"dist":1.3,"alt":1.211,"gira":270,"entrada":{"yaw":-40.1,"pitch":-19.701,"fov":110}}],"pontos":[],"previa":"panos/c7-1k.jpg"},{"id":"c8","nome":"Banheiro suíte 01","arquivo":"panos/c8.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":5,"pitch":-22,"fov":105},"planta":{"x":0.448,"y":0.29},"setas":[{"id":"s1","para":"c7","yaw":165.3,"dist":1.2,"alt":1.208,"tam":110,"entrada":{"yaw":89.3,"pitch":-7.598,"fov":110}}],"pontos":[],"previa":"panos/c8-1k.jpg"},{"id":"c9","nome":"Suíte 02","arquivo":"panos/c9.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":105,"pitch":-8,"fov":105},"planta":{"x":0.676,"y":0.361},"setas":[{"id":"s1","para":"c6","yaw":-104.7,"dist":1.3,"alt":1.184,"tam":100,"gira":90,"entrada":{"yaw":2.9,"pitch":-9.703,"fov":110}},{"id":"s2","para":"c10","yaw":35.2,"dist":1.2,"alt":1.136,"tam":95,"entrada":{"yaw":20,"pitch":-24,"fov":110}}],"pontos":[],"previa":"panos/c9-1k.jpg"},{"id":"c10","nome":"Banheiro suíte 02","arquivo":"panos/c10.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":20,"pitch":-24,"fov":105},"planta":{"x":0.74,"y":0.27},"setas":[{"id":"s1","para":"c9","yaw":-156,"dist":1.2,"alt":1.257,"tam":105,"gira":90,"entrada":{"yaw":-94.8,"pitch":-10.645,"fov":110}}],"pontos":[],"previa":"panos/c10-1k.jpg"},{"id":"c11","nome":"Suíte master","arquivo":"panos/c11.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":-50,"pitch":-8,"fov":105},"planta":{"x":0.514,"y":0.17},"setas":[{"id":"s1","para":"c6","yaw":167.8,"dist":2.6,"entrada":{"yaw":-175.6,"pitch":-6.317,"fov":110}},{"id":"s2","para":"c12","yaw":67.5,"dist":3.8,"alt":0.727,"entrada":{"yaw":119.8,"pitch":-23.187,"fov":110}}],"pontos":[],"previa":"panos/c11-1k.jpg"},{"id":"c12","nome":"Banheiro master","arquivo":"panos/c12.jpg","w":2816,"h":1408,"norte":-2,"vista":{"yaw":75,"pitch":-20,"fov":105},"planta":{"x":0.726,"y":0.114},"setas":[{"id":"s1","para":"c11","yaw":-90.1,"dist":1.2,"alt":1.207,"tam":105,"entrada":{"yaw":156.6,"pitch":-10.014,"fov":110}}],"pontos":[],"previa":"panos/c12-1k.jpg"},{"id":"c13","nome":"Área de serviço","arquivo":"panos/c13.jpg","w":2816,"h":1408,"norte":0,"vista":{"yaw":115,"pitch":-16,"fov":105},"planta":{"x":0.775,"y":0.816},"setas":[{"id":"s1","para":"c3","yaw":-21.3,"dist":1.9,"alt":1.337,"entrada":{"yaw":-74,"pitch":-5.32,"fov":110}}],"pontos":[],"previa":"panos/c13-1k.jpg"}]},"base":"","logo":"midia/logo.png"};</script>
+<button type="button" id="bVR" class="ui" data-fora-visor hidden>Entrar em VR</button>
 <script>// Visor 360 em WebGL, sem dependências. Usado no editor e no tour publicado.
 ;(() => {
 const R = Math.PI / 180, lim = (v, a, b) => Math.min(b, Math.max(a, v)), ang = a => ((a + 180) % 360 + 360) % 360 - 180
@@ -164,7 +166,7 @@ const suave = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2
 const pouso = t => (1 - Math.cos(Math.PI * (1 - (1 - t) ** 1.3))) / 2
 const macio = t => t * t * t * (t * (t * 6 - 15) + 10)
 const SVG = 'http://www.w3.org/2000/svg'
-const VS = `attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}`
+const VS = `attribute vec2 p;uniform vec2 off;varying vec2 q;void main(){q=p+off;gl_Position=vec4(p,0.,1.);}`
 // Papai Noel, trenó e renas (desenho próprio) que cruzam o céu nas vistas noturnas
 const TRENO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIyNTYiIHZpZXdCb3g9IjAgMCAxMDI0IDI1NiI+PGRlZnM+PGcgaWQ9InIiPjxwYXRoIGQ9Ik00IDU4QzIgNTAgOCA0NCAxOCA0M0MzMiA0MSA0NiA0NSA1OCA0MkM2NiA0MCA3MCAzMiA3NCAyMkM3NSAxNyA3OSAxMyA4NCAxM0w5OCAxOUMxMDEgMjEgMTAwIDI1IDk2IDI1TDg3IDI2Qzg2IDM2IDg0IDQ4IDc4IDU2Qzc2IDYwIDc0IDYyIDcxIDY0TDg4IDc0TDEwMiA3MUwxMDQgNzVMODcgODFMNjYgNzFDNTggNzEgNDYgNjkgMzYgNzBMMjIgODJMNiA5MkwyIDg5TDE1IDc3TDIwIDY2QzEyIDY4IDYgNjQgNCA1OFoiLz48cGF0aCBkPSJNNjQgNjhMNzggODZMOTAgODhMODkgOTJMNzUgOTFMNTggNzFaTTI2IDY2TDEwIDc0TC02IDcyTC03IDc2TDEwIDgwTDMyIDcxWiIvPjxwYXRoIGQ9Ik02IDUwTC0zIDQ1TDAgNTRaIi8+PHBhdGggZD0iTTgwIDE0Qzc0IDggNzIgMCA3NC05TTc2IDJMNjctNU03NS0zTDgyLTEwTTg0IDEzQzgyIDYgODQtMiA5MC04TTg0IDNMOTUgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjZkY2FlIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjxyYWRpYWxHcmFkaWVudCBpZD0iZyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkNThhIiBzdG9wLW9wYWNpdHk9Ii42MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZDU4YSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PGVsbGlwc2UgY3g9IjE3MCIgY3k9IjE1MCIgcng9IjE2NSIgcnk9IjEwMCIgZmlsbD0idXJsKCNnKSIvPjxlbGxpcHNlIGN4PSI2NDAiIGN5PSIxMzAiIHJ4PSIzNzAiIHJ5PSI4MCIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iLjUiLz48cGF0aCBkPSJNMjYyIDE1MEMzMzAgMTU2IDM4MCAxNDYgNDMwIDE0MFM1NjAgMTI4IDYxMCAxMjJTNzQwIDExMCA3OTAgMTA0Uzg4MCA5NiA5MzAgOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGM4YyIgc3Ryb2tlLXdpZHRoPSIzLjQiLz48ZyBmaWxsPSIjZGZhZTc4Ij48dXNlIHhsaW5rOmhyZWY9IiNyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjYgNzIpIHNjYWxlKDEuNDIpIi8+PHVzZSB4bGluazpocmVmPSIjciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMwIDU4KSBzY2FsZSgxLjQyKSIvPjx1c2UgeGxpbms6aHJlZj0iI3IiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5NCA0NCkgc2NhbGUoMS40MikiLz48dXNlIHhsaW5rOmhyZWY9IiNyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NTggMzApIHNjYWxlKDEuNDIpIi8+PC9nPjxjaXJjbGUgY3g9Ijk5NiIgY3k9IjYyIiByPSI3IiBmaWxsPSIjZmY0YTM0Ii8+PHBhdGggZD0iTTg0IDExMkM3MiA5OCA4MiA4MCAxMDAgODZDMTA4IDEwNCAxMjIgMTIyIDE0NiAxMjZMMjE0IDEyOEMyMzIgMTI2IDIzOCAxMTIgMjUyIDEwOEMyNjQgMTA2IDI2OCAxMTggMjYwIDEyNkMyNDggMTU2IDIyNiAxNzIgMTk2IDE3NEwxMjggMTc0QzEwMCAxNzAgOTIgMTQwIDg0IDExMloiIGZpbGw9IiNkNDJhMzQiLz48cGF0aCBkPSJNODQgMTEyQzcyIDk4IDgyIDgwIDEwMCA4NkMxMDggMTA0IDEyMiAxMjIgMTQ2IDEyNkwyMTQgMTI4QzIzMiAxMjYgMjM4IDExMiAyNTIgMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmM2NiNzQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTkyIDE5OEwyNDQgMTk4QzI2OCAxOTYgMjgwIDE4MCAyNzQgMTY4TTEzMiAxNzRMMTI2IDE5OE0yMDAgMTc0TDIwNiAxOTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzY2I3NCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNOTYgMTAwQzgyIDcwIDk2IDQ0IDEyMiA0OEMxNDYgNTAgMTUyIDc4IDE0MiAxMTZMMTE4IDExOFoiIGZpbGw9IiM3YTUyMzAiLz48cGF0aCBkPSJNMTEyIDUwQzExNCA0MCAxMjggMzggMTMyIDQ4WiIgZmlsbD0iIzdhNTIzMCIvPjxwYXRoIGQ9Ik0xNTIgMTI2QzE0OCA5MiAxNjAgNzQgMTgwIDc0QzIwMiA3NiAyMTIgMTAwIDIwOCAxMjhaIiBmaWxsPSIjZTYzNDQwIi8+PHBhdGggZD0iTTE5NiA4OEwyMzYgMTA0TDIzNCAxMTNMMTkyIDEwNFoiIGZpbGw9IiNlNjM0NDAiLz48Y2lyY2xlIGN4PSIyMzgiIGN5PSIxMDkiIHI9IjYiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTUwIDExOEwyMDkgMTIwTDIwOSAxMjlMMTUxIDEyOFoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxODQiIGN5PSI2MiIgcj0iMTMiIGZpbGw9IiNmMGJkOTgiLz48cGF0aCBkPSJNMTc0IDY2QzE3OCA5MiAyMDQgOTIgMjAwIDY0QzE5NCA3MiAxODIgNzIgMTc0IDY2WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNzAgNTZDMTcyIDM0IDE5MiAzMiAxOTkgNTRaIiBmaWxsPSIjZTYzNDQwIi8+PHBhdGggZD0iTTE3OCA0MkMxNjYgMzYgMTU2IDQyIDE1MiA1NEwxNjAgNTZDMTY2IDUwIDE3MiA1MiAxNzYgNTRaIiBmaWxsPSIjZTYzNDQwIi8+PGNpcmNsZSBjeD0iMTU0IiBjeT0iNTciIHI9IjYiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTY4IDUzTDIwMSA1MkwyMDIgNjBMMTY4IDYxWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg=='
 const FS = `precision highp float;varying vec2 q;uniform sampler2D A,B;uniform mat3 ma,mb;uniform vec2 ta,tb,pa,pb;uniform float raio;uniform float m;
@@ -277,14 +279,24 @@ class Visor {
     return true
   }
   montarGL() {
-    const gl = this.gl, pr = gl.createProgram()
+    const gl = this.gl, pr = this.prog = gl.createProgram()
     for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(h)); gl.attachShader(pr, h) }
     gl.linkProgram(pr); gl.useProgram(pr)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-    const p = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
-    this.u = Object.fromEntries(['A', 'B', 'ma', 'mb', 'ta', 'tb', 'pa', 'pb', 'raio', 'm', 'ja', 'jb', 'ka', 'kb', 'C', 'chao', 'est', 'D', 'md', 'cmp', 'N', 'nv', 'S', 'ceu', 'L', 'lz'].map(n => [n, gl.getUniformLocation(pr, n)]))
+    this.tri = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.tri); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); this.usarFoto()
+    this.u = Object.fromEntries(['A', 'B', 'ma', 'mb', 'ta', 'tb', 'pa', 'pb', 'raio', 'm', 'ja', 'jb', 'ka', 'kb', 'C', 'chao', 'est', 'D', 'md', 'cmp', 'N', 'nv', 'S', 'ceu', 'L', 'lz', 'off'].map(n => [n, gl.getUniformLocation(pr, n)]))
     gl.uniform1i(this.u.A, 0); gl.uniform1i(this.u.B, 1); gl.uniform1i(this.u.C, 3); gl.uniform1i(this.u.D, 4); gl.uniform1i(this.u.N, 5); gl.uniform1i(this.u.S, 6); gl.uniform1i(this.u.L, 7); this.mascaras = new Map(); this.treno = null // a placa de vídeo pode esquecer tudo: o trenó também precisa subir de novo
     this.maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE)
+  }
+
+  usarFoto() { const gl = this.gl, p = gl.getAttribLocation(this.prog, 'p'); gl.useProgram(this.prog); gl.bindBuffer(gl.ARRAY_BUFFER, this.tri); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0) }
+  // um olho dos óculos (vr.js): mesma foto, mesmos ajustes, neve e luzes, com a direção e a lente que o aparelho informa
+  pintarVR(t, M, tan, off) {
+    const gl = this.gl, u = this.u, c = this.cena, poe = (n, x) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, x) }, nev = this.mascara(c), luz = this.mascara(c, 'luzes'), tr = nev && c.neve.noite && this.treno?.tex, seg = (t / 1000) % 3600
+    this.usarFoto(); poe(0, this.texA); poe(1, this.texA); if (this.texChao) poe(3, this.texChao); if (nev) poe(5, nev.tex); if (tr) poe(6, tr); if (luz) poe(7, luz.tex)
+    gl.uniform2fv(u.off, off); gl.uniform1f(u.m, 1); gl.uniform2f(u.est, 0, 1); gl.uniform2f(u.pa, 0, 0); gl.uniform2f(u.pb, 0, 0); gl.uniformMatrix3fv(u.mb, false, M); gl.uniform2fv(u.tb, tan); gl.uniform3f(u.cmp, 0, -2, 0)
+    this.ajuste(c, u.jb, u.kb); gl.uniform3f(u.chao, this.temChao ? Math.tan((this.tour.chao.tamanho || 26) * R) : 0, 0, c.vista.yaw * R)
+    gl.uniform2f(u.nv, nev ? (c.neve.forca ?? 90) / 100 : 0, seg + 20); gl.uniform2f(u.ceu, tr ? 1 : 0, seg); gl.uniform2f(u.lz, luz && !this.calmo ? 1 : 0, seg)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
   // ── dados ──
@@ -324,7 +336,7 @@ class Visor {
   chave(c) { return c.id + (this.escura(c) ? '~noite' : '') }
   endereco(c) {
     if (this.escura(c)) return window.TOUR_ARQUIVOS?.[c.comparar.arquivo] || this.base + c.comparar.arquivo
-    const leve = c.leve && (this.maxTex < c.w || matchMedia('(max-width:820px), (pointer:coarse)').matches)
+    const leve = c.leve && (this.maxTex < c.w || !window.Oculos?.ehOculos && matchMedia('(max-width:820px), (pointer:coarse)').matches)
     const a = leve ? c.leve : c.arquivo
     return window.TOUR_ARQUIVOS?.[a] || this.base + a
   }
@@ -833,6 +845,7 @@ class Visor {
   // ── desenho ──
   quadro(t) {
     const dt = Math.min(50, t - (this.tq || t)); this.tq = t
+    if (this.emVR) return // quem desenha é o vr.js
     if (this.anim) {
       const a = this.anim, k = lim((t - a.t0) / a.ms, 0, 1), s = suave(k)
       this.vista = { yaw: ang(a.de.yaw + a.dy * s), pitch: a.de.pitch + (a.para.pitch - a.de.pitch) * s, fov: a.de.fov + (a.para.fov - a.de.fov) * s }
@@ -1224,7 +1237,194 @@ class Planta {
     this.radar.style.transform = `translate(-50%,-50%) rotate(${(c.norte || 0) + this.v.vista.yaw}deg)`
   }
 }
-window.Visor = Visor; window.Planta = Planta; window.angulo = ang; window.ESTILOS_SETA = ESTILOS; window.BICO_SETA = BICO; window.Passeio = Passeio; window.Som = Som; window.SomNoLugar = SomNoLugar; window.caminhoDoSom = caminhoDoSom; window.forcaDoSom = forcaDoSom; window.somDaTv = somDaTv; window.ouvido = ouvido; window.ICONES_PONTO = ICONES; window.desenhoIcone = desenho
+window.Visor = Visor; window.ICONES_PONTO = ICONES; window.Planta = Planta; window.angulo = ang; window.ESTILOS_SETA = ESTILOS; window.BICO_SETA = BICO; window.Passeio = Passeio; window.Som = Som; window.SomNoLugar = SomNoLugar; window.caminhoDoSom = caminhoDoSom; window.forcaDoSom = forcaDoSom; window.somDaTv = somDaTv; window.ouvido = ouvido; window.ICONES_PONTO = ICONES; window.desenhoIcone = desenho
+})()
+</script>
+<script>// Óculos de realidade virtual autônomos (Pico, Meta Quest) pelo WebXR do navegador deles.
+// A foto é desenhada pelo mesmo programa do visor, uma vez para cada olho. Setas e pontos ficam na mesma direção da foto.
+;(() => {
+const R = Math.PI / 180, lim = (v, a, b) => Math.min(b, Math.max(a, v)), ang = a => ((a + 180) % 360 + 360) % 360 - 180
+const dir = (y, p) => [Math.sin(y * R) * Math.cos(p * R), Math.sin(p * R), Math.cos(y * R) * Math.cos(p * R)], norma = v => { const n = Math.hypot(...v) || 1; return v.map(x => x / n) }
+const esc = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], graus = (a, b) => Math.acos(lim(esc(a, b), -1, 1)) / R
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], soma = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), vezes = (a, k) => a.map(x => x * k)
+const VS = 'attribute vec3 a;attribute vec2 c;uniform mat3 M;uniform vec2 t,o;varying vec2 u;void main(){u=c;vec3 e=a*M;gl_Position=vec4(e.x/t.x-o.x*e.z,e.y/t.y-o.y*e.z,0.,e.z);}'
+const FS = 'precision mediump float;varying vec2 u;uniform sampler2D s;uniform float f,b;void main(){vec4 c=texture2D(s,u);vec2 k=min(u,1.-u);float m=b>0.?clamp(k.x/b,0.,1.)*clamp(k.y/b,0.,1.):1.;gl_FragColor=c*f*m;}'
+const OLHAR = 1500, UA = navigator.userAgent, ehOculos = /OculusBrowser|Quest|Pico|Wolvic/i.test(UA), ehCelular = /iPhone|Android.*Mobile/i.test(UA) && !ehOculos
+
+class Oculos {
+  constructor(visor, op = {}) { this.v = visor; this.op = op; this.tex = new Map(); this.escuro = 0 }
+  static ehOculos = ehOculos
+  static async serve() { try { return !ehCelular && !!await navigator.xr?.isSessionSupported('immersive-vr') } catch { return false } }
+  async entrar() {
+    if (this.s) return
+    const v = this.v, gl = v.gl, s = this.s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local', 'hand-tracking'] }).catch(e => { this.s = null; throw e })
+    try {
+      s.addEventListener('end', () => this.saiu())
+      v.mexeu(); v.girar(false); v.planetando = false; v.est = null; v.anim = v.trans = v.vendo = null; v.vel = [0, 0]; v.comparar(false); v.emVR = true
+      await gl.makeXRCompatible()
+      this.camada = new XRWebGLLayer(s, gl, { antialias: false, alpha: false, depth: false, framebufferScaleFactor: this.op.nitidez || 1 }); if ('fixedFoveation' in this.camada) this.camada.fixedFoveation = 0
+      await s.updateRenderState({ baseLayer: this.camada }); this.ref = await s.requestReferenceSpace('local')
+      this.montar(); this.giro = null; this.quadroCartao = null; this.alvo = null; this.escuro = 1; this.clarear = true
+      s.addEventListener('select', e => { const d = this.raio(e.frame, e.inputSource); if (d) this.escolher(d) })
+      const laco = (t, f) => { if (this.s !== s) return; s.requestAnimationFrame(laco); this.quadro(t, f) }
+      s.requestAnimationFrame(laco); this.op.mudou?.(true)
+    } catch (e) { s.end().catch(() => {}); throw e }
+  }
+  sair() { return this.s?.end() }
+  saiu() {
+    const v = this.v, gl = v.gl; this.s = null; v.emVR = false; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND)
+    for (const t of this.tex.values()) if (t.t) gl.deleteTexture(t.t); this.tex.clear(); if (this.prog) { gl.deleteProgram(this.prog); gl.deleteBuffer(this.buf); this.prog = null }
+    v.usarFoto(); gl.uniform2f(v.u.off, 0, 0); v.vista = { ...v.vista, pitch: lim(v.vista.pitch, -30, 20), fov: 110 }; v.sujo = true; this.op.mudou?.(false)
+  }
+  montar() {
+    const gl = this.v.gl, p = this.prog = gl.createProgram()
+    for (const [t, x] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, x); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(p, h) }
+    gl.linkProgram(p); this.u = Object.fromEntries(['M', 't', 'o', 's', 'f', 'b'].map(n => [n, gl.getUniformLocation(p, n)])); this.la = gl.getAttribLocation(p, 'a'); this.lc = gl.getAttribLocation(p, 'c'); this.buf = gl.createBuffer()
+  }
+
+  // ── desenhos ── cada etiqueta é um quadrinho feito uma vez e guardado
+  figura(chave, w, h, pinta) {
+    let t = this.tex.get(chave); if (t) return t.t
+    const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = w; cv.height = h; t = { t: null }; this.tex.set(chave, t)
+    const sobe = () => { if (this.tex.get(chave) === t && this.s) t.t = this.subir(cv, t.t) }
+    const depois = pinta(x, w, h); sobe(); depois?.then?.(sobe, () => {}); return t.t
+  }
+  subir(fonte, t) {
+    const gl = this.v.gl; t ||= gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fonte) } finally { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false) }
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
+    return t
+  }
+  disco(x, w, on) { x.lineWidth = w * .035; x.beginPath(); x.arc(w / 2, w / 2, w * .44, 0, 7); x.fillStyle = on ? '#7d6045' : 'rgba(44,36,22,.55)'; x.fill(); x.strokeStyle = '#fff'; x.stroke() }
+  seta(gira, on) { return this.figura(`seta${gira}${on}`, 256, 256, (x, w) => { this.disco(x, w, on); x.translate(w / 2, w / 2); x.rotate(gira * R); x.lineWidth = w * .085; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(-w * .18, w * .08); x.lineTo(0, -w * .11); x.lineTo(w * .18, w * .08); x.stroke() }) }
+  ponto(p, on) {
+    const k = p.icone || p.tipo; return this.figura(`ponto${k}${on}`, 256, 256, (x, w) => {
+      this.disco(x, w, on); const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" color="#fff" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${window.ICONES_PONTO[k] || window.ICONES_PONTO.info}</svg>`)
+      return im.decode().then(() => x.drawImage(im, w * .27, w * .27, w * .46, w * .46))
+    })
+  }
+  nome(t) { return this.figura('nome' + t, 768, 128, (x, w, h) => { let c = 58; do x.font = `600 ${c--}px Inter,system-ui,sans-serif`; while (x.measureText(t).width > w - 70 && c > 20); const l = x.measureText(t).width + 60; x.fillStyle = 'rgba(44,36,22,.82)'; x.beginPath(); x.roundRect ? x.roundRect((w - l) / 2, 14, l, h - 28, 50) : x.rect((w - l) / 2, 14, l, h - 28); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h / 2 + 3) }) }
+  mira(k) { k = Math.round(k * 24); return this.figura('mira' + k, 128, 128, (x, w) => { x.beginPath(); x.arc(w / 2, w / 2, w * .1, 0, 7); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fill(); if (k) { x.lineWidth = w * .09; x.strokeStyle = '#fff'; x.lineCap = 'round'; x.beginPath(); x.arc(w / 2, w / 2, w * .34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k / 24); x.stroke() } }) }
+  get preto() { return this.figura('preto', 2, 2, x => { x.fillStyle = '#000'; x.fillRect(0, 0, 2, 2) }) }
+  // texto e foto de um ponto, num painel na frente da pessoa
+  cartao(p, n = 0) {
+    const url = a => window.TOUR_ARQUIVOS?.[a] || this.v.base + a, foto = p.tipo === 'album' ? p.fotos?.[n] : p.midia
+    return this.figura(`cartao${p.id}:${n}`, 1024, 768, (x, w, h) => {
+      const pinta = im => {
+        x.clearRect(0, 0, w, h); x.fillStyle = '#f5f0e8'; x.beginPath(); x.roundRect ? x.roundRect(0, 0, w, h, 36) : x.rect(0, 0, w, h); x.fill(); let y = im ? 60 : 110
+        if (im) { const cabe = p.titulo || p.texto ? 480 : h - 60, k = Math.min((w - 60) / im.naturalWidth, cabe / im.naturalHeight), l = im.naturalWidth * k, a = im.naturalHeight * k; x.drawImage(im, (w - l) / 2, 30, l, a); y = a + 90 }
+        const escreve = (t, c, peso, cor) => { x.font = `${peso} ${c}px Inter,system-ui,sans-serif`; x.fillStyle = cor; let l = ''; for (const s of [...String(t).split(/\s+/), null]) { if (s === null || x.measureText(l + ' ' + s).width > w - 100) { if (y < h - 20) x.fillText(l, 50, y); y += c * 1.35; l = s || '' } else l = l ? l + ' ' + s : s } }
+        if (p.titulo) escreve(p.titulo, im ? 46 : 66, 700, '#2c2416'); if (p.texto) escreve(p.texto, im ? 34 : 50, 400, '#4a3d2a')
+      }
+      pinta(); if (!foto || /\.(mp3|mp4|pdf)$/i.test(foto)) return
+      const im = new Image(); im.src = url(foto); return im.decode().then(() => pinta(im))
+    })
+  }
+
+  // ── para onde a pessoa aponta ──
+  noTour(d) { const y = (this.giro || 0) * R, s = Math.sin(y), c = Math.cos(y); return [d[0] * c + d[2] * s, d[1], d[2] * c - d[0] * s] }
+  raio(f, fonte) { const p = this.ref && fonte.targetRaySpace && f.getPose(fonte.targetRaySpace, this.ref); if (!p) return null; const m = p.transform.matrix; return norma(this.noTour([-m[8], -m[9], m[10]])) }
+  marcas() {
+    const v = this.v, c = v.cena, l = [], nomes = v.tour.config?.nomesSeta !== false
+    for (const s of c.setas) {
+      const d = v.achar(s.para); if (!d) continue
+      const piso = ['chao', 'trilha'].includes(v.estilo(s)), a = s.yaw * R, fr = [Math.sin(a), 0, Math.cos(a)], lado = [fr[2], 0, -fr[0]], C = [fr[0] * s.dist, piso ? -v.altura : (s.alt ?? 1) - v.altura, fr[2] * s.dist], r = piso ? Math.max(.34, s.dist * .13) : Math.hypot(...C) * .055
+      const k = r * lim(v.tamSeta(s), .75, 1.4), n = norma(C); l.push({ tipo: 'seta', dado: s, C, U: vezes(lado, k), V: piso ? vezes(fr, k) : [0, k, 0], n, raio: Math.max(4, Math.atan(k / Math.hypot(...C)) / R * 1.5), nome: s.rotulo || d.nome, nomes })
+    }
+    for (const p of c.pontos) {
+      const n = dir(p.yaw, p.pitch), lado = norma([n[2], 0, -n[0]]), V = cruz(n, lado)
+      if (p.tipo === 'parede' && !p.toque || ['link', 'whats', 'pdf', 'mapa', 'planta'].includes(p.tipo) && !p.texto || p.tipo === 'video' && !p.toque) continue
+      if (p.toque && somDaTv(v.tour, p.midia)?.semPlay) { l.push({ tipo: 'ponto', dado: p, n, raio: 9, some: true }); continue }
+      l.push({ tipo: 'ponto', dado: p, C: n, U: vezes(lado, .042), V: vezes(V, .042), n, raio: p.toque ? 9 : 4, nome: p.titulo || (p.tipo === 'cena' ? v.achar(p.destino)?.nome : ''), nomes: false, some: p.toque && v.noAr && v.noAr === v.tvs?.get(p.midia) })
+    }
+    return l
+  }
+  perto(d) { let m = null, menor = 99; for (const k of this.lista || []) { const g = graus(d, k.n); if (g < k.raio && g < menor) { menor = g; m = k } } return m }
+  escolher(d) {
+    if (this.indo) return
+    if (this.quadroCartao) { const q = this.quadroCartao; q.n++; if (q.p.tipo !== 'album' || q.n >= (q.p.fotos?.length || 0)) this.quadroCartao = null; return }
+    const k = this.perto(d), v = this.v
+    if (k?.tipo === 'seta') return this.ir(k.dado.para, k.dado)
+    if (k) { const p = k.dado; if (p.toque) v.tocarTv(p); else if (p.tipo === 'cena') this.ir(p.destino); else if (p.tipo === 'audio') v.avisar('ponto', p); else this.quadroCartao = { p, n: 0, d: k.n }; return }
+    // apontou para o chão: vai para a seta daquele lado, como no computador
+    const y = Math.atan2(d[0], d[2]) / R; if (Math.asin(d[1]) / R > -8 || v.tour.config?.clicarAndar === false) return
+    let s = null, menor = 32; for (const x of v.cena.setas) { const g = Math.abs(ang(x.yaw - y)); if (g < menor && v.achar(x.para)) { menor = g; s = x } } if (s) this.ir(s.para, s)
+  }
+  // escurece, troca e clareia: em VR a caminhada animada enjoa
+  async ir(id, seta) {
+    if (this.indo) return; const v = this.v, de = v.cena, para = v.achar(id); if (!para) return
+    this.indo = true; this.clarear = false; this.alvo = null
+    // quem olha para a seta chega olhando para a frente; quem olha de lado continua de lado
+    const chega = v.chegada(de, para, seta), gira = seta ? chega.yaw - seta.yaw : chega.yaw - v.vista.yaw
+    const cheia = v.textura.bind(v); await new Promise(r => setTimeout(r, 240))
+    if (!this.s) { this.indo = false; return v.ir(id, { seta }) }
+    let falhou = false; v.destino = id
+    await v.ir(id, { ...chega, corte: true }); falhou = v.cena?.id !== id
+    // com a prévia na mão, espera um pouco pela foto cheia: em VR a prévia fica borrada demais
+    if (!falhou) await Promise.race([cheia(v.cena).catch(() => {}), new Promise(r => setTimeout(r, 6000))])
+    if (!falhou) this.giro = ang((this.giro || 0) + gira)
+    this.indo = false; this.clarear = true
+  }
+
+  // ── quadro ──
+  quadro(t, f) {
+    const v = this.v, gl = v.gl, pose = f.getViewerPose(this.ref), dt = Math.min(50, t - (this.tq || t)); this.tq = t; if (!pose || !v.cena || !v.texA) return
+    const cab = pose.transform.matrix, frente = norma([-cab[8], -cab[9], cab[10]]), rumo = Math.atan2(frente[0], frente[2]) / R
+    if (this.giro === null) this.giro = ang(v.vista.yaw - rumo)
+    v.trans = null; this.escuro = lim(this.escuro + (this.clarear ? -dt : dt) / 220, 0, 1)
+    // controle na mão ou mão no ar: aponta. Sem nada: olha para a marca por um instante
+    const fontes = [...f.session.inputSources], maos = fontes.filter(s => s.targetRayMode === 'tracked-pointer').map(s => this.raio(f, s)).filter(Boolean), olha = this.noTour(frente)
+    for (const s of fontes) { const x = s.gamepad?.axes?.[2] ?? 0; if (s.targetRayMode !== 'tracked-pointer') continue; if (Math.abs(x) > .7) { if (!s.girou) this.giros = (this.giros || new Set()); if (!this.giros?.has(s.handedness)) { this.giro = ang(this.giro + Math.sign(x) * 30); (this.giros ||= new Set()).add(s.handedness) } } else if (Math.abs(x) < .3) this.giros?.delete(s.handedness) }
+    this.lista = this.quadroCartao || this.indo ? [] : this.marcas()
+    const miras = maos.length ? maos : [olha], acesas = new Set(miras.map(d => this.perto(d)?.dado.id).filter(Boolean))
+    let carga = 0
+    if (!maos.length && !this.indo) { const a = this.quadroCartao ? 'cartao' : this.perto(olha)?.dado.id || null; if (a !== this.alvo) { this.alvo = a; this.t0 = t } if (a) { const m = a === 'cartao' ? 6000 : OLHAR; carga = lim((t - this.t0) / m, 0, 1); if (carga === 1) { this.escolher(olha); this.t0 = t + 1e9 } } }
+    // o som direcional e quem mais acompanha o olhar continuam funcionando
+    v.vista = { yaw: Math.atan2(olha[0], olha[2]) / R, pitch: Math.asin(lim(olha[1], -1, 1)) / R, fov: 110 }; if (t - (this.ts || 0) > 90) { this.ts = t; v.avisar('olhou', v.vista) }
+    this.filmes()
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.camada.framebuffer); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT)
+    for (const w of pose.views) {
+      const p = this.camada.getViewport(w), m = w.transform.matrix, P = w.projectionMatrix; if (!p?.width) continue
+      const M = [this.noTour([m[0], m[1], -m[2]]), this.noTour([m[4], m[5], -m[6]]), this.noTour([-m[8], -m[9], m[10]])].flat(), tt = [1 / P[0], 1 / P[5]], o = [P[8], P[9]]
+      gl.viewport(p.x, p.y, p.width, p.height)
+      if (this.escuro < 1) { gl.disable(gl.BLEND); v.pintarVR(t, M, tt, o) }
+      this.marcar(M, tt, o, acesas, miras, carga)
+    }
+    this.op.quadro?.(this)
+  }
+  // vídeo da lareira e da TV: sobe o quadro novo uma vez por volta
+  filmes() {
+    this.telas = []; const v = this.v; if (this.indo) return
+    for (const it of v.itens || []) {
+      if (it.tipo !== 'parede' || !it.dado.area || (it.dado.toque && v.noAr !== it.v) || it.v.readyState < 2) continue
+      const k = 'filme' + it.dado.midia, g = this.tex.get(k) || { t: null }; this.tex.set(k, g); if (g.q !== it.v.currentTime) { try { g.t = this.subir(it.v, g.t); g.q = it.v.currentTime } catch { continue } }
+      // os 4 cantos são direções; os pesos põem a parede no espaço e a perspectiva sai certa
+      const [a, b, c, d] = it.dado.area.map(q => dir(...q)), det = (x, y, z) => esc(x, cruz(y, z)), D = det(b, vezes(c, -1), d); let w = [1, 1, 1, 1]
+      if (Math.abs(D) > 1e-9) { const x = [1, det(a, vezes(c, -1), d) / D, det(b, a, d) / D, det(b, vezes(c, -1), a) / D]; if (x.every(n => n > 0)) w = x }
+      this.telas.push({ t: g.t, P: [a, b, c, d].map((x, i) => vezes(x, w[i])), borda: it.dado.toque ? 0 : (it.dado.borda ?? 18) / 100 })
+    }
+  }
+  marcar(M, tt, o, acesas, miras, carga) {
+    const gl = this.v.gl; gl.useProgram(this.prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf)
+    gl.enableVertexAttribArray(this.la); gl.enableVertexAttribArray(this.lc); gl.vertexAttribPointer(this.la, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(this.lc, 2, gl.FLOAT, false, 20, 12)
+    gl.uniformMatrix3fv(this.u.M, false, M); gl.uniform2fv(this.u.t, tt); gl.uniform2fv(this.u.o, o); gl.uniform1i(this.u.s, 2); gl.activeTexture(gl.TEXTURE2)
+    const quatro = (t, P, f = 1, b = 0) => { if (!t) return; gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1f(this.u.f, f); gl.uniform1f(this.u.b, b); const [A, B, C, D] = P; gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([...A, 0, 0, ...B, 1, 0, ...D, 0, 1, ...C, 1, 1]), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+    const placa = (C, U, V) => [soma(soma(C, U, -1), V), soma(soma(C, U), V), soma(soma(C, U), V, -1), soma(soma(C, U, -1), V, -1)]
+    // figura nova sobe pela unidade 2: pega todas antes de ligar cada uma
+    const frente = (n, l) => { const u = norma([n[2], 0, -n[0]]); return [vezes(u, l[0]), vezes(cruz(n, u), l[1])] }
+    for (const k of this.telas) quatro(k.t, k.P, 1, k.borda)
+    for (const k of this.lista) {
+      if (k.some) continue; const on = acesas.has(k.dado.id), z = on ? 1.2 : 1, t = k.tipo === 'seta' ? this.seta(k.dado.gira || 0, on) : this.ponto(k.dado, on)
+      quatro(t, placa(k.C, vezes(k.U, z), vezes(k.V, z)))
+      if (k.nome && (on || k.nomes)) { const n = norma(k.C), a = Math.asin(lim(n[1], -1, 1)) / R + Math.max(5.2, k.raio * .8), q = dir(Math.atan2(n[0], n[2]) / R, a); quatro(this.nome(k.nome), placa(q, ...frente(q, [.135, .0225]))) }
+    }
+    if (this.quadroCartao) { const q = this.quadroCartao, d = dir(Math.atan2(q.d[0], q.d[2]) / R, 0); quatro(this.cartao(q.p, q.n), placa(d, ...frente(d, [.42, .315]))) }
+    if (this.escuro > 0) { const F = M.slice(6), U = vezes(M.slice(0, 3), 6), V = vezes(M.slice(3, 6), 6); quatro(this.preto, placa(F, U, V), this.escuro) }
+    if (!this.indo) for (const d of miras) quatro(this.mira(carga), placa(d, ...frente(d, [.02, .02])))
+    gl.disable(gl.BLEND); gl.disableVertexAttribArray(this.la); gl.disableVertexAttribArray(this.lc) // ligados sem dado, travam o desenho da visita normal
+  }
+}
+window.Oculos = Oculos
 })()
 </script>
 <div id="entrada" role="dialog" aria-label="Áudio da visita" data-fora-visor hidden><div><img id="logoEntrada" alt="" hidden><strong id="nomeEntrada"></strong><p>Acione o áudio para maior imersão</p><div class="par"><button type="button" id="comSom">Sim</button><button type="button" id="semSom">Não</button></div></div></div>
@@ -1329,6 +1529,10 @@ const SENSORES=false
 $('bMove').hidden=!SENSORES||!('DeviceOrientationEvent' in window||semSensor)||!matchMedia('(pointer:coarse)').matches;$('bMove').onclick=()=>{
  if(!semSensor)return ligarMove(!move)
  if(confirm('Para girar com o movimento, o celular precisa abrir a versão segura deste teste.\n\nVai aparecer um aviso de conexão não particular. É o seu próprio Mac: toque em Avançado (ou Mostrar detalhes) e continue. Depois toque de novo neste botão.\n\nNo link publicado esse aviso não existe.'))location.href='https://'+location.hostname+':'+DADOS.seguro+location.pathname}
+// óculos autônomos (Pico, Meta Quest): o botão só aparece onde o navegador tem realidade virtual. Celular não mostra
+const oculos=new Oculos(visor,{nitidez:+new URLSearchParams(location.search).get('nitidez')||1,mudou:on=>{$('bVR').textContent=on?'Sair do VR':'Entrar em VR'}})
+if(Oculos.ehOculos&&semSensor){$('bVR').hidden=false;$('bVR').textContent='Abrir a versão para VR';$('bVR').onclick=()=>{location.href='https://'+location.hostname+':'+DADOS.seguro+location.pathname+location.search}}
+else{Oculos.serve().then(s=>$('bVR').hidden=!s);$('bVR').onclick=()=>oculos.s?oculos.sair():oculos.entrar().catch(e=>{console.error(e);const r=$('recado');r.firstChild.textContent='Os óculos não abriram o modo VR. Tente de novo.';r.lastChild.hidden=true;r.hidden=false;setTimeout(()=>{r.hidden=true;r.lastChild.hidden=false},4000)})}
 // óculos de realidade virtual (tipo Cardboard): tela dividida, a cena segue o celular e a pessoa anda olhando 1,6 s para a seta
 let vr=null
 const olhos=[...document.querySelectorAll('#vr .olho')]
