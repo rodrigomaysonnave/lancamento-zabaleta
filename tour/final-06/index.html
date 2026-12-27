@@ -100,12 +100,14 @@ button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline
 #recado{left:50%;bottom:150px;translate:-50% 0;padding:12px 18px}
 @media(max-width:720px),(max-height:480px){#fita button,#fita img{width:88px}#fita img{height:50px}#fita{flex:1}#pe{flex-wrap:wrap-reverse}#fita{order:2;flex-basis:100%}#marca img{height:40px}#marca{gap:8px}#zap{order:1;padding:12px 16px}#mapa{right:auto;top:auto;left:max(12px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--pe,0px));--lado:16dvh}#mapa .p-radar{width:78px;height:78px}#mapa .p-quadro button{width:9px;height:9px;border-width:1.5px}#mapa .p-quadro button.ativo{width:13px;height:13px}#mapa .p-nome{margin-top:6px;font-size:12px}}
 @media(max-width:720px),(max-height:480px){.ic{width:38px;height:38px;border-radius:10px}.ic svg{width:18px;height:18px}}
-@media(max-width:600px){#marca,body:has(#bSom:not([hidden])) #marca{top:calc(max(16px,env(safe-area-inset-top)) + 46px);max-width:calc(100vw - 32px)!important;padding:6px 14px 6px 8px}}
-@media(max-width:350px){#botoes{gap:3px}}
+@media(min-width:601px) and (max-height:480px){#marca{height:38px;padding:0 14px 0 10px;gap:10px;border-radius:10px}#marca img{height:26px}#marca strong{font-size:13px}#marca span{font-size:11px}}
+/* celular em pé: casinha, tarja e botões na mesma linha. O nome do ambiente já aparece embaixo da planta */
+@media(max-width:600px){#marca{height:38px;padding:0 8px 0 6px;gap:6px;border-radius:10px}#marca img{height:21px}#marca strong{font-size:12px;line-height:1.15;white-space:normal;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#marca span{display:none}body.casa #marca{left:calc(max(16px,env(safe-area-inset-left)) + 50px)}}
 #bCasa{display:none;position:fixed;z-index:6;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));background:var(--v-cor);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 @media(max-width:720px),(max-height:480px){body.casa #bCasa{display:grid;width:44px;height:38px}body.casa #bCasa svg{width:22px;height:22px}body.casa #botoes{gap:5px}}
-@media(min-width:601px) and (max-width:720px),(min-width:601px) and (max-height:480px){body.casa #marca{left:calc(max(16px,env(safe-area-inset-left)) + 52px);max-width:calc(100vw - 400px)!important}}
-@media(max-width:379px){body.casa #botoes{gap:2px}body.casa #botoes .ic{width:36px}body.casa #bCasa{left:max(10px,env(safe-area-inset-left));width:40px}body.casa #botoes{right:max(10px,env(safe-area-inset-right))}}
+@media(min-width:601px) and (max-width:720px),(min-width:601px) and (max-height:480px){body.casa #marca{left:calc(max(16px,env(safe-area-inset-left)) + 52px)}}
+@media(max-width:430px){#marca,#bCasa{left:max(10px,env(safe-area-inset-left))}#botoes,body.casa #botoes{gap:3px;right:max(10px,env(safe-area-inset-right))}body.casa #bCasa{width:40px}body.casa #marca{left:calc(max(10px,env(safe-area-inset-left)) + 44px)}}
+@media(max-width:379px){#botoes,body.casa #botoes{gap:2px}#botoes .ic{width:36px}#marca{padding:0 5px;gap:4px}#marca img{height:17px}#marca strong{font-size:11px}}
 @media(max-height:480px){#pe{flex-wrap:nowrap}#fita{flex-basis:0}#fita img{height:40px}#mapa{--lado:28dvh}}
 #mapa .p-nome{max-width:none;width:max-content;position:relative;left:50%;translate:-50% 0;margin-left:0;margin-right:0}@media(max-width:720px),(max-height:480px){#mapa .p-nome{font-size:11px;padding:5px 9px}}
 #recado{display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);margin:0}#recado button{flex:none;border:0;border-radius:9px;background:var(--v-cor);color:#fff;font-weight:600;padding:11px 16px;min-height:44px;cursor:pointer}
@@ -1319,7 +1321,9 @@ async function ligarMove(on){
  $('bMove').classList.toggle('on',on);$('bMove').setAttribute('aria-pressed',on)}
 // no teste pelo Wi-Fi (http) o celular nega o sensor: o botão leva para o mesmo tour em https. No link publicado isso não acontece
 const semSensor=!isSecureContext&&!!DADOS.seguro
-$('bMove').hidden=!('DeviceOrientationEvent' in window||semSensor)||!matchMedia('(pointer:coarse)').matches;$('bMove').onclick=()=>{
+// giroscópio e óculos saíram da visita a pedido do Rodrigo (27/12/2026). Para voltar: SENSORES=true
+const SENSORES=false
+$('bMove').hidden=!SENSORES||!('DeviceOrientationEvent' in window||semSensor)||!matchMedia('(pointer:coarse)').matches;$('bMove').onclick=()=>{
  if(!semSensor)return ligarMove(!move)
  if(confirm('Para girar com o movimento, o celular precisa abrir a versão segura deste teste.\n\nVai aparecer um aviso de conexão não particular. É o seu próprio Mac: toque em Avançado (ou Mostrar detalhes) e continue. Depois toque de novo neste botão.\n\nNo link publicado esse aviso não existe.'))location.href='https://'+location.hostname+':'+DADOS.seguro+location.pathname}
 // óculos de realidade virtual (tipo Cardboard): tela dividida, a cena segue o celular e a pessoa anda olhando 1,6 s para a seta
@@ -1362,7 +1366,11 @@ $('bParte').hidden=!/^https?:$/.test(location.protocol)
 $('bParte').onclick=async()=>{const u=location.origin+location.pathname+location.search.replace(/^\?menu\b=?&?/,'?').replace(/^\?$/,'')
  if(navigator.share){try{await navigator.share({title:T.nome,text:T.nome,url:u})}catch{}return}
  try{await navigator.clipboard.writeText(u);const r=$('recado');r.firstChild.textContent='Link copiado';r.lastChild.hidden=true;r.hidden=false;setTimeout(()=>{r.hidden=true;r.lastChild.hidden=false},2200)}catch{prompt('Copie o link:',u)}}
-new ResizeObserver(()=>{$('marca').style.maxWidth=`calc(100vw - ${$('botoes').offsetWidth+48}px)`}).observe($('botoes'))
+// a tarja usa só o espaço que sobra até o primeiro botão
+const cabeMarca=()=>{const m=$('marca');m.style.maxWidth=Math.max(0,$('botoes').offsetLeft-m.offsetLeft-(innerWidth<=600?4:16))+'px'
+ // nome em duas linhas: a tarja encolhe até a linha mais comprida
+ const n=$('nome'),r=document.createRange();n.style.width='';if(innerWidth<=600){r.selectNodeContents(n);n.style.width=Math.ceil(r.getBoundingClientRect().width)+1+'px'}}
+new ResizeObserver(cabeMarca).observe($('botoes'));addEventListener('resize',cabeMarca);document.fonts?.ready.then(cabeMarca);$('logo').addEventListener('load',cabeMarca);new MutationObserver(cabeMarca).observe(document.body,{attributes:true,attributeFilter:['class']})
 $('bGiro').hidden=visor.calmo;$('bGiro').onclick=()=>visor.girar(!visor.giro)
 $('bTela').hidden=!document.documentElement.requestFullscreen;$('bTela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 const doLink=()=>T.cenas.find(c=>c.id===location.hash.slice(1))
