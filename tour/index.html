@@ -22,7 +22,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}polygon{fill:transparent;cu
 nav{display:grid;grid-template-columns:repeat(6,1fr);margin:0 34px 24px;border-top:1px solid var(--linha)}
 nav button{text-align:left;padding:14px 14px 10px;border-top:3px solid transparent;margin-top:-2px;transition:.25s;min-width:0}
 nav strong{display:block;font:400 25px/1.15 var(--serif);color:var(--vinho)}nav span{display:block;font-size:15px}nav button.on{border-color:var(--vinho);background:rgba(255,253,250,.65)}
-#norte{flex:none;margin-left:auto;height:104px}#norte svg{position:static;display:block;height:100%;width:auto}#norte text{font:400 50px/1 var(--serif);fill:var(--vinho);text-anchor:middle;dominant-baseline:central}
+#norte{flex:none;margin-left:auto;width:84px}#norte svg{position:static;display:block;width:100%;height:auto}#norte text{font:400 25px/1 var(--serif);fill:var(--vinho);text-anchor:middle;dominant-baseline:central}
 #gire{display:none}
 /* visita */
 #visita{position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:auto 1fr;background:#efe9e1;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}#visita.on{visibility:visible;opacity:1;transition:opacity .4s}
@@ -33,18 +33,19 @@ nav strong{display:block;font:400 25px/1.15 var(--serif);color:var(--vinho)}nav 
 @media (orientation:portrait){#visita.vr #gire{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:20px;padding:30px;background:var(--vinho);color:#fff;text-align:center;font-size:19px}#gire svg{position:static;width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:1.2}#gire button{min-height:48px;padding:0 22px;border:1.5px solid #fff;border-radius:6px;font-weight:600;font-size:16px}}
 iframe{width:100%;height:100%;border:0;background:#ddd3c6}
 @media (max-aspect-ratio:1/1){
- header{position:relative}#norte{position:absolute;right:18px;top:14px;height:auto;width:clamp(50px,calc(100vw - 286px),96px)}#norte svg{width:100%;height:auto}header{padding:14px 18px 0;gap:14px}header img{height:62px}h1{font-size:25px}header p{font-size:15px}
+ #norte{width:clamp(48px,16vw,72px)}header p span{display:block}header{padding:14px 18px 0;gap:14px}header img{height:62px}h1{font-size:25px}header p{font-size:15px}
  .pino b{width:38px;height:38px;font-size:19px}.pino::after{height:13px}
  nav{margin:0 14px max(14px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr)}nav button{padding:9px 6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}nav button:nth-child(n+4){border-top:1px solid var(--linha);margin-top:0}nav strong{font-size:21px}nav span{font-size:13px;line-height:1.3}
 }
 @media (max-aspect-ratio:1/1) and (max-width:420px){#volta span{display:none}#troca{flex:1;justify-content:space-between}}
-@media (max-height:640px) and (min-aspect-ratio:1/1){#norte{height:66px}header{padding:10px 20px 0}header img{height:52px}h1{font-size:24px}nav{margin:0 20px 8px}nav button{padding:7px 4px 4px}nav strong{font-size:19px}nav span{font-size:13px;white-space:nowrap}.pino b{width:36px;height:36px;font-size:18px}.pino::after{height:12px}}
+@media (max-aspect-ratio:1/1) and (max-width:350px),(max-aspect-ratio:1/1) and (max-height:660px){header p span+span{display:none}.pino b{width:30px;height:30px;font-size:16px}.pino::after{height:9px}}
+@media (max-height:640px) and (min-aspect-ratio:1/1){#norte{width:62px}header{padding:10px 20px 0}header img{height:52px}h1{font-size:24px}nav{margin:0 20px 8px}nav button{padding:7px 4px 4px}nav strong{font-size:19px}nav span{font-size:13px;white-space:nowrap}.pino b{width:36px;height:36px;font-size:18px}.pino::after{height:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 nav strong i{font-style:normal}
 /* no celular o tour ocupa a tela toda: quem volta ao pavimento é a casinha dentro dele */
 @media (max-width:720px),(max-height:480px){#visita{grid-template-rows:1fr}#barra{display:none}}
 </style></head><body>
-<header><img src="img/logo.webp" alt="Zabaleta Milano"><div><h1>Pavimento tipo</h1><p>Do 5º ao 15º andar. Escolha um apartamento.</p></div><div id="norte" role="img" aria-label="Seta do norte"></div></header>
+<header><img src="img/logo.webp" alt="Zabaleta Milano"><div><h1>Pavimento tipo</h1><p><span>Do 5º ao 15º andar.</span> <span>Escolha um apartamento.</span></p></div><div id="norte" role="img" aria-label="Seta do norte"></div></header>
 <main id="area"><div id="palco"></div></main>
 <div><nav id="lista" aria-label="Apartamentos"></nav></div>
 <section id="visita" aria-label="Tour do apartamento"><div id="barra"><button id="volta" aria-label="Voltar ao pavimento"><svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg><span>Pavimento</span></button><div id="troca"></div></div><div id="gire"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M18.5 11v2M8 3.5c3-1.3 6-1 8.5.6M16.7 1.8v2.5h-2.5"/></svg><p>Vire o celular de lado<br>e encaixe nos óculos.</p><button>Sair dos óculos</button></div></section>
@@ -64,11 +65,10 @@ const emPe=matchMedia('(max-aspect-ratio:1/1)')
 let sel=0,quadro=null,V
 const url=a=>LOCAL?`http://localhost:8360/ver/${a.projeto}?menu`:`final-${N(a.n)}/?menu`
 // norte: a planta técnica e o satélite têm o norte para cima. az e el são os da câmera de cada imagem (finais.sh do menu); mudou a câmera, mude aqui
-const CAMERA={desk:{az:166,el:52,caixa:'-79 -112 158 174'},cel:{az:250,el:60,caixa:'-126 -68 205 136'}}
+const CAMERA={desk:{az:166,el:52},cel:{az:250,el:60}}
 function bussola(k){
- const c=CAMERA[k],R=Math.PI/180,q=(r,a)=>{const g=(180-c.az+a)*R;return[r*Math.sin(g),-r*Math.cos(g)*Math.sin(c.el*R)].map(v=>v.toFixed(1)).join()},n=q(110,0).split(',')
- const riscos=[90,180,270].map(a=>`<path d="M${q(66,a)}L${q(76,a)}"/>`).join('')
- return `<svg viewBox="${c.caixa}"><g fill="none" stroke="#8a5a34" stroke-width="2.5"><ellipse rx="76" ry="${(76*Math.sin(c.el*R)).toFixed(1)}" fill="#fffdfa" fill-opacity=".7"/>${riscos}</g><g stroke="#4a1216" stroke-width="2" stroke-linejoin="round"><polygon points="${q(70,0)} ${q(19,90)} ${q(0,0)}" style="fill:#4a1216"/><polygon points="${q(70,0)} ${q(19,270)} ${q(0,0)}" style="fill:#7d2a2f"/><polygon points="${q(58,180)} ${q(19,90)} ${q(19,270)}" style="fill:#fffdfa"/></g><text x="${n[0]}" y="${n[1]}">N</text></svg>`
+ const c=CAMERA[k],R=Math.PI/180,g=(180-c.az)*R,a=Math.atan2(Math.sin(g),Math.cos(g)*Math.sin(c.el*R)),n=[Math.sin(a)*46,-Math.cos(a)*46].map(v=>v.toFixed(1))
+ return `<svg viewBox="-58 -58 116 116"><circle r="31" fill="none" stroke="#8a5a34" stroke-width="1.3"/><g transform="rotate(${(a/R).toFixed(1)})"><path d="M0-31L7.5 0H-7.5Z" fill="#4a1216"/><path d="M0 31L7.5 0H-7.5Z" fill="none" stroke="#8a5a34" stroke-width="1.3" stroke-linejoin="round"/></g><text x="${n[0]}" y="${n[1]}">N</text></svg>`
 }
 function monta(){
  const k=emPe.matches?'cel':'desk';V=PLANTA[k];sel=0
