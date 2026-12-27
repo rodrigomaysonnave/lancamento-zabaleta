@@ -22,6 +22,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}polygon{fill:transparent;cu
 nav{display:grid;grid-template-columns:repeat(6,1fr);margin:0 34px 24px;border-top:1px solid var(--linha)}
 nav button{text-align:left;padding:14px 14px 10px;border-top:3px solid transparent;margin-top:-2px;transition:.25s;min-width:0}
 nav strong{display:block;font:400 25px/1.15 var(--serif);color:var(--vinho)}nav span{display:block;font-size:15px}nav button.on{border-color:var(--vinho);background:rgba(255,253,250,.65)}
+#norte{position:absolute;width:clamp(74px,8.5%,128px);aspect-ratio:1;translate:-50% -50%;pointer-events:none}#norte svg{overflow:visible}#norte text{font:400 50px/1 var(--serif);fill:var(--vinho);text-anchor:middle;dominant-baseline:central}
 #gire{display:none}
 /* visita */
 #visita{position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:auto 1fr;background:#efe9e1;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}#visita.on{visibility:visible;opacity:1;transition:opacity .4s}
@@ -62,9 +63,16 @@ const $=s=>document.querySelector(s),palco=$('#palco'),area=$('#area'),lista=$('
 const emPe=matchMedia('(max-aspect-ratio:1/1)')
 let sel=0,quadro=null,V
 const url=a=>LOCAL?`http://localhost:8360/ver/${a.projeto}?menu`:`final-${N(a.n)}/?menu`
+// norte: a planta técnica e o satélite têm o norte para cima. az e el são os da câmera de cada imagem (finais.sh do menu); mudou a câmera, mude aqui
+const CAMERA={desk:{az:166,el:52,x:86,y:84},cel:{az:250,el:60,x:86,y:66}}
+function bussola(k){
+ const c=CAMERA[k],R=Math.PI/180,q=(r,a)=>{const g=(180-c.az+a)*R;return[r*Math.sin(g),-r*Math.cos(g)*Math.sin(c.el*R)].map(v=>v.toFixed(1)).join()},n=q(110,0).split(',')
+ const riscos=[90,180,270].map(a=>`<path d="M${q(66,a)}L${q(76,a)}"/>`).join('')
+ return `<div id="norte" role="img" aria-label="Seta do norte" style="left:${c.x}%;top:${c.y}%"><svg viewBox="-100 -100 200 200"><g fill="none" stroke="#8a5a34" stroke-width="2.5"><ellipse rx="76" ry="${(76*Math.sin(c.el*R)).toFixed(1)}" fill="#fffdfa" fill-opacity=".7"/>${riscos}</g><g stroke="#4a1216" stroke-width="2" stroke-linejoin="round"><polygon points="${q(70,0)} ${q(19,90)} ${q(0,0)}" style="fill:#4a1216"/><polygon points="${q(70,0)} ${q(19,270)} ${q(0,0)}" style="fill:#7d2a2f"/><polygon points="${q(58,180)} ${q(19,90)} ${q(19,270)}" style="fill:#fffdfa"/></g><text x="${n[0]}" y="${n[1]}">N</text></svg></div>`
+}
 function monta(){
  const k=emPe.matches?'cel':'desk';V=PLANTA[k];sel=0
- palco.innerHTML=`<img id="base" src="img/${k}.webp" alt="Planta do pavimento tipo em três dimensões" draggable="false">`+V.un.map(u=>`<img class="apto" data-n="${u.n}" src="img/${k}-${u.n}.webp" alt="" style="left:${u.caixa[0]}%;top:${u.caixa[1]}%;width:${u.caixa[2]}%;height:${u.caixa[3]}%">`).join('')+`<svg viewBox="0 0 ${V.w} ${V.h}" aria-hidden="true">`+V.un.map(u=>`<polygon data-n="${u.n}" points="${u.forma}"/>`).join('')+'</svg>'+V.un.map(u=>`<div class="pino" data-n="${u.n}" style="left:${u.pino[0]}%;top:${u.pino[1]}%"><b>${N(u.n)}</b></div>`).join('')
+ palco.innerHTML=`<img id="base" src="img/${k}.webp" alt="Planta do pavimento tipo em três dimensões" draggable="false">`+V.un.map(u=>`<img class="apto" data-n="${u.n}" src="img/${k}-${u.n}.webp" alt="" style="left:${u.caixa[0]}%;top:${u.caixa[1]}%;width:${u.caixa[2]}%;height:${u.caixa[3]}%">`).join('')+`<svg viewBox="0 0 ${V.w} ${V.h}" aria-hidden="true">`+V.un.map(u=>`<polygon data-n="${u.n}" points="${u.forma}"/>`).join('')+'</svg>'+V.un.map(u=>`<div class="pino" data-n="${u.n}" style="left:${u.pino[0]}%;top:${u.pino[1]}%"><b>${N(u.n)}</b></div>`).join('')+bussola(k)
  mede();marca(0)
 }
 function mede(){const r=area.getBoundingClientRect(),e=Math.min(r.width/V.w,r.height/V.h)*(emPe.matches?1.0:1.02);palco.style.width=V.w*e+'px';palco.style.height=V.h*e+'px';palco.style.setProperty('--sobe',-Math.max(5,V.h*e*.013)+'px')}
