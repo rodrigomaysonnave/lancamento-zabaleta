@@ -260,6 +260,7 @@ class Visor {
     el.classList.add('visor'); el.classList.toggle('v-editor', !!op.editar)
     this.cv = document.createElement('canvas'); this.svg = document.createElementNS(SVG, 'svg'); this.camada = document.createElement('div'); this.paredes = document.createElement('div')
     this.camada.className = 'v-camada'; this.paredes.className = 'v-paredes'; el.append(this.cv, this.paredes, this.svg, this.camada)
+    if (!op.editar) { for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => this.despertar(true), { passive: true, capture: true }); document.addEventListener('visibilitychange', () => document.hidden || this.despertar()); addEventListener('pageshow', () => this.despertar()) }
     this.cv.tabIndex = 0; this.cv.setAttribute('aria-label', 'Foto 360. Arraste ou use as setas do teclado para olhar em volta.')
     if (!this.iniciarGL()) return
     this.gestos()
@@ -384,7 +385,25 @@ class Visor {
   async guardarFilme(m) {
     this.filmes ||= new Map(); if (this.filmes.has(m)) return
     this.filmes.set(m, null)
-    try { const r = await fetch(this.base + m, { priority: 'low' }); if (!r.ok) throw 0; this.filmes.set(m, URL.createObjectURL(await r.blob())) } catch { this.filmes.delete(m) }
+    if (this.fogos?.has(m)) return
+    try { const r = await fetch(this.base + m, { priority: 'low' }); if (!r.ok) throw 0; this.filmes.set(m, URL.createObjectURL(await r.blob())); this.fogo(m) } catch { this.filmes.delete(m) }
+  }
+  enderecoFilme(m) { return window.TOUR_ARQUIVOS?.[m] || this.filmes?.get(m) || this.base + m }
+  // um elemento por vídeo, a visita inteira: o que o iPhone liberou num toque continua liberado ao trocar de ambiente
+  fogo(m) {
+    if (!m) return novoFilme()
+    this.fogos ||= new Map(); let v = this.fogos.get(m)
+    if (v?.isConnected && this.itens.some(i => i.v === v)) return novoFilme(this.enderecoFilme(m))
+    if (!v) this.fogos.set(m, v = novoFilme(this.enderecoFilme(m)))
+    return v
+  }
+  // o iPhone recusa vídeo que toca sozinho no Modo de Pouca Energia, e pausa ao trocar de aba: cada toque tenta de novo
+  despertar(toque) {
+    for (const v of this.fogos?.values() || []) {
+      if (v.error) v.load()
+      if (v.isConnected) { if (v.paused) v.play()?.then(() => { v.liberado = true }, () => {}) }
+      else if (toque && !v.liberado) v.play()?.then(() => { v.liberado = true; if (!v.isConnected) v.pause() }, () => {})
+    }
   }
   async adiantar(n) {
     if (this.op.editar || window.TOUR_ARQUIVOS || this.economia) return
@@ -598,12 +617,10 @@ class Visor {
         if (!p.midia) continue
         const v = this.tv(p); v.classList.remove('v-fora'); if (!v.isConnected) this.paredes.append(v); this.itens.push({ tipo: 'parede', dado: p, v })
       } else if (p.tipo === 'parede') {
-        const v = document.createElement('video'); v.className = 'v-filme'; v.muted = v.defaultMuted = v.loop = v.playsInline = v.autoplay = true; v.preload = 'auto'; v.disablePictureInPicture = true
-        for (const a of ['muted', 'playsinline', 'loop', 'autoplay']) v.setAttribute(a, '')
+        const v = this.op.editar || p.toque ? novoFilme(p.midia && this.enderecoFilme(p.midia)) : this.fogo(p.midia)
         v.style.setProperty('--borda', (p.borda ?? 18) + '%')
-        if (p.midia) { v.src = window.TOUR_ARQUIVOS?.[p.midia] || this.filmes?.get(p.midia) || this.base + p.midia; v.play?.()?.catch(() => {}) }
         if (p.toque) { const k = () => somDaTv(this.tour, p.midia) || { inicio: 0 }, volta = () => { v.currentTime = k().inicio }; v.addEventListener('loadedmetadata', volta); v.addEventListener('timeupdate', () => { const { inicio, fim } = k(); if (v.currentTime < inicio - .5 || (fim && v.currentTime >= fim)) volta() }) }
-        this.paredes.append(v); this.itens.push({ tipo: 'parede', dado: p, v })
+        this.paredes.append(v); this.itens.push({ tipo: 'parede', dado: p, v }); if (p.midia) v.play()?.catch(() => {})
         if (!this.op.editar) continue
       }
       // contorno clicável: no editor mostra os cantos para ajustar
@@ -1010,6 +1027,12 @@ function ouvido(som, olhar, m = 9) {
 // Sons que saem de um ponto do tour. O volume acompanha a distância enquanto a pessoa caminha, e o lado acompanha o olhar.
 // Sem "aciona" o som repete. "entrada" toca uma vez ao entrar no ambiente de partida e segue até acabar. "botao" espera o clique.
 const LONGO = 90
+function novoFilme(src) {
+  const v = document.createElement('video'); v.className = 'v-filme'; v.muted = v.defaultMuted = v.loop = v.playsInline = v.autoplay = true; v.preload = 'auto'; v.disablePictureInPicture = true
+  for (const a of ['muted', 'playsinline', 'loop', 'autoplay']) v.setAttribute(a, '')
+  if (src) v.src = src
+  return v
+}
 class SomNoLugar {
   constructor(visor, url) {
     this.v = visor; this.url = url; this.vozes = new Map(); this.ligado = false; this.quieto = false; this.baixo = false
@@ -1475,12 +1498,14 @@ for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,x=>{
 let soltaEntrada;const escolha=new Promise(r=>soltaEntrada=r)
 const semEntrada=()=>{$('entrada').hidden=true;soltaEntrada()}
 // aberto pelo menu do pavimento (?menu): a casinha volta para ele, e o toque que escolheu o apartamento já vale como sim para o som.
-// Onde o navegador não aceita esse toque (iPhone), o som entra no primeiro toque dentro do tour
+// Onde o navegador não aceita esse toque (iPhone), a pergunta aparece, e o toque nela também solta o vídeo da lareira
+const perguntaSom=()=>{$('entrada').hidden=false;$('nomeEntrada').textContent=T.nome;if(!$('logo').hidden){$('logoEntrada').src=$('logo').src;$('logoEntrada').hidden=false};setTimeout(()=>$('comSom').focus(),50)}
+const somPreso=()=>som.lugares.ctx?som.lugares.ctx.state!=='running':!!T.musica&&som.musica.paused
 const doMenu=parent!==window&&new URLSearchParams(location.search).has('menu')
 if(doMenu){document.body.classList.add('casa');$('bCasa').onclick=()=>parent.postMessage('tour360:pavimento','*');soltaEntrada()
- if(som.tem&&T.musica?.inicio!=='botao'){let foi=false;visor.on('cena',()=>{if(foi||quisSom)return;foi=quisSom=true;som.ligar(true);tvComSom()})}}
-else if(som.tem&&T.musica?.inicio!=='botao'){$('entrada').hidden=false;$('nomeEntrada').textContent=T.nome;if(!$('logo').hidden){$('logoEntrada').src=$('logo').src;$('logoEntrada').hidden=false};setTimeout(()=>$('comSom').focus(),50)}else soltaEntrada()
-$('comSom').onclick=()=>{quisSom=true;som.ligar(true);tvComSom();som.acordar();semEntrada()};$('semSom').onclick=()=>{quisSom=true;semEntrada()}
+ if(som.tem&&T.musica?.inicio!=='botao'){let foi=false;visor.on('cena',()=>{if(foi||quisSom)return;foi=quisSom=true;som.ligar(true);tvComSom();setTimeout(()=>{if(som.ligado&&somPreso())perguntaSom()},500)})}}
+else if(som.tem&&T.musica?.inicio!=='botao')perguntaSom();else soltaEntrada()
+$('comSom').onclick=()=>{quisSom=true;som.ligar(true);tvComSom();som.acordar();semEntrada()};$('semSom').onclick=()=>{quisSom=true;if(som.ligado)som.ligar(false);semEntrada()}
 // passeio automático
 const TOCAR='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',PAUSA='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>'
 const passeio=new Passeio(visor,{som,ocupado:()=>$('cartao').open,mudou:(e,i,ps,chegou)=>{
