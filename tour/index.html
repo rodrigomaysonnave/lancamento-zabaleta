@@ -60,6 +60,10 @@ const APTOS=[
  {n:5,area:'129,81 m²',quartos:'2 suítes, 1 dormitório',projeto:'zabaleta-milano-final-05'},
  {n:6,area:'111,91 m²',quartos:'1 suíte, 2 dormitórios',projeto:'zabaleta-milano-final-06'}]
 const LOCAL=!/[?&]publicado\b/.test(location.search)&&(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname))
+// publicado, cada apartamento aberto tem o endereço dele (/tour/final-0N/): copiar da barra ou compartilhar mostra a planta certa na prévia.
+// O endereço muda sem recarregar, por isso os arquivos da página partem sempre da raiz do menu
+const RAIZ=new URL('.',location.href).pathname,endereco=n=>LOCAL?'#final-0'+n:RAIZ+'final-0'+n+'/',BUSCA=location.search,aberto=()=>+((location.hash.match(/^#final-0([1-6])$/)||location.pathname.match(/\/final-0([1-6])\/$/)||[])[1]||0)
+if(!LOCAL){const b=document.createElement('base');b.href=location.origin+RAIZ;document.head.prepend(b)}
 const $=s=>document.querySelector(s),palco=$('#palco'),area=$('#area'),lista=$('#lista'),visita=$('#visita'),troca=$('#troca'),N=n=>'0'+n
 const emPe=matchMedia('(max-aspect-ratio:1/1)')
 let sel=0,quadro=null,V
@@ -102,7 +106,7 @@ $('#gire button').onclick=()=>{para();try{quadro.contentDocument.getElementById(
 function abre(n,hist=true){
  const a=APTOS[n-1],u=V.un[n-1];palco.style.transformOrigin=`${u.pino[0]}% ${u.pino[1]}%`;palco.style.transform='scale(2.1)'
  quadro?.remove();quadro=document.createElement('iframe');quadro.title='Tour do Final '+N(n);quadro.allow='fullscreen; autoplay; gyroscope; accelerometer; magnetometer; clipboard-write; web-share';quadro.src=url(a);const q=quadro;q.onload=()=>ligaTour(q);visita.append(q)
- troca.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));visita.classList.add('on');if(hist)history.pushState({n},'','#final-'+N(n))
+ troca.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));visita.classList.add('on');if(hist)history.pushState({n},'',endereco(n))
 }
 function fecha(){para();vigia?.disconnect();vr(false);visita.classList.remove('on');palco.style.transform='';palco.style.transformOrigin='';const q=quadro;quadro=null;setTimeout(()=>q?.remove(),400)}
 lista.innerHTML=APTOS.map(a=>`<button data-n="${a.n}" aria-label="Final ${N(a.n)}, ${a.area}, ${a.quartos}"><strong><i>Final </i>${N(a.n)}</strong><span>${a.area}</span><span>${a.quartos}</span></button>`).join('')
@@ -114,10 +118,10 @@ for(const z of[palco,lista]){
 }
 lista.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))marca(alvo(e))})
 troca.onclick=e=>{const n=alvo(e);if(n)abre(n)}
-const volta=()=>{history.pushState(null,'',location.pathname+location.search);fecha();marca(0)}
+const volta=()=>{history.pushState(null,'',RAIZ+BUSCA);fecha();marca(0)}
 $('#volta').onclick=volta
 addEventListener('message',e=>{if(e.data==='tour360:pavimento'&&quadro&&e.source===quadro.contentWindow)volta()})
-addEventListener('popstate',()=>{const n=+(location.hash.match(/^#final-0([1-6])$/)||[])[1];n?abre(n,false):fecha()})
+addEventListener('popstate',()=>{const n=aberto();n?abre(n,false):fecha()})
 addEventListener('resize',mede);emPe.addEventListener('change',monta);monta();new ResizeObserver(mede).observe(area)
-if(/^#final-0[1-6]$/.test(location.hash))abre(+location.hash.slice(-1),false)
+if(aberto()){const n=aberto();abre(n,false);history.replaceState({n},'',endereco(n))}
 </script></body></html>
