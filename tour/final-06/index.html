@@ -1500,10 +1500,13 @@ const semEntrada=()=>{$('entrada').hidden=true;soltaEntrada()}
 // aberto pelo menu do pavimento (?menu): a casinha volta para ele, e o toque que escolheu o apartamento já vale como sim para o som.
 // Onde o navegador não aceita esse toque (iPhone), a pergunta aparece, e o toque nela também solta o vídeo da lareira
 const perguntaSom=()=>{$('entrada').hidden=false;$('nomeEntrada').textContent=T.nome;if(!$('logo').hidden){$('logoEntrada').src=$('logo').src;$('logoEntrada').hidden=false};setTimeout(()=>$('comSom').focus(),50)}
-const somPreso=()=>som.lugares.ctx?som.lugares.ctx.state!=='running':!!T.musica&&som.musica.paused
+// o navegador já deixa tocar? pergunta com um canal de áudio de teste, antes da abertura começar
+const somLivre=async()=>{let c;try{c=new(window.AudioContext||window.webkitAudioContext)();c.resume().catch(()=>{});for(let i=0;i<6&&c.state!=='running';i++)await new Promise(r=>setTimeout(r,50));return c.state==='running'}catch{return false}finally{c?.close().catch(()=>{})}}
 const doMenu=parent!==window&&new URLSearchParams(location.search).has('menu')
-if(doMenu){document.body.classList.add('casa');$('bCasa').onclick=()=>parent.postMessage('tour360:pavimento','*');soltaEntrada()
- if(som.tem&&T.musica?.inicio!=='botao'){let foi=false;visor.on('cena',()=>{if(foi||quisSom)return;foi=quisSom=true;som.ligar(true);tvComSom();setTimeout(()=>{if(som.ligado&&somPreso())perguntaSom()},500)})}}
+if(doMenu){document.body.classList.add('casa');$('bCasa').onclick=()=>parent.postMessage('tour360:pavimento','*')
+ if(som.tem&&T.musica?.inicio!=='botao')somLivre().then(sim=>{if(quisSom)return soltaEntrada();if(!sim)return perguntaSom()
+  quisSom=true;const liga=()=>{som.ligar(true);tvComSom()};if(visor.cena)liga();else{let foi=false;visor.on('cena',()=>{if(foi)return;foi=true;liga()})};soltaEntrada()})
+ else soltaEntrada()}
 else if(som.tem&&T.musica?.inicio!=='botao')perguntaSom();else soltaEntrada()
 $('comSom').onclick=()=>{quisSom=true;som.ligar(true);tvComSom();som.acordar();semEntrada()};$('semSom').onclick=()=>{quisSom=true;if(som.ligado)som.ligar(false);semEntrada()}
 // passeio automático
