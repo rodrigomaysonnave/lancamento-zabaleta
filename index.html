@@ -385,6 +385,23 @@
   .broker p{font-size:0.9rem;opacity:0.78;max-width:560px;}
   @media (max-width:600px){.broker{flex-direction:column;align-items:center;text-align:center;gap:18px;}.broker p{max-width:100%;}}
 
+  /* VISITA VIRTUAL */
+  .vv-chamada{margin-bottom:36px;}
+  .vv-chamada h3{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.25;font-size:clamp(1.25rem,2.6vw,1.7rem);color:#F6F2EA;margin:10px 0 8px;}
+  .vv{border:0;padding:0;margin:auto;background:transparent;width:min(480px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;color:var(--text);}
+  .vv::backdrop{background:rgba(10,11,14,0.82);}
+  .vv .lead-form{position:relative;box-shadow:none;padding:32px;}
+  .vv .lead-form h3{font-size:1.2rem;padding-right:44px;}
+  .vv .lead-form .sub{opacity:1;color:#5F5A50;margin-bottom:4px;}
+  .vv .lead-form input{font-size:16px;}
+  .vv .lead-form .btn{display:block;}
+  .vv .lead-form .btn:disabled{opacity:0.7;cursor:wait;}
+  .vv-dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+  .vv-fechar{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text);font-size:28px;line-height:1;cursor:pointer;}
+  .vv-aviso{min-height:1.3em;margin-top:12px;font-size:0.86rem;color:#A3271D;}
+  .vv-priv{margin-top:14px;font-size:0.78rem;color:#5F5A50;text-align:center;}
+  .vv-priv a{color:inherit;}
+  @media (max-width:420px){.vv .lead-form{padding:24px 20px;}.vv-dupla{grid-template-columns:1fr;}}
   /* CTA FINAL */
   .cta-final{background:linear-gradient(135deg, #1B1E24 0%, #23262E 100%);color:#F6F2EA;}
   .cta-final .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:70px;align-items:start;}
@@ -606,7 +623,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
         </figure>
         <h3>Arcos de 9 metros para entrar em casa.</h3>
         <p>É a altura de três andares, só na chegada. O desenho clássico que a Zabaleta carrega desde 1982 sobe pelos arcos, encontra o vidro e vira curva: o clássico e o moderno na mesma peça.</p>
-        <a class="btn" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20vi%20a%20fachada%20do%20Zabaleta%20Milano%20e%20quero%20receber%20as%20plantas.">Receber as plantas</a>
+        <button type="button" class="btn js-vv" data-local="fachada">Solicitar visita virtual</button>
       </div>
     </div>
     <div class="gal gal-2"><figure class="zoom"><a href="img/fachada-entardecer.webp"><img src="img/fachada-entardecer-t.webp" alt="Torre do Zabaleta Milano ao entardecer, vista de frente a partir da Avenida Dom Joaquim" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>Ao entardecer</figcaption></figure><figure class="zoom"><a href="img/fachada-sacadas-noite.webp"><img src="img/fachada-sacadas-noite-t.webp" alt="Sacadas curvas do Zabaleta Milano iluminadas à noite, com a cidade ao fundo" width="640" height="320" loading="lazy" decoding="async"></a><figcaption>As sacadas à noite</figcaption></figure></div>
@@ -725,6 +742,14 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
       <p class="eyebrow">As plantas</p>
       <h2>Seis plantas de 3 dormitórios. Cada final tem a sua.</h2>
       <p style="margin-top:12px;font-size:0.95rem;opacity:0.8;">De 111,91 a 169,63 m². Os finais 01 e 02 têm elevador privativo. Veja as imagens de cada apartamento. A planta eu envio para você no WhatsApp.</p>
+    </div>
+    <div class="jor-cta visita vv-chamada" id="visita-virtual">
+      <div>
+        <p class="eyebrow">Visita virtual</p>
+        <h3>Entre nos seis apartamentos do Milano de onde você estiver.</h3>
+        <p>Um tour em 360° do Final 01 ao Final 06. Você passa de um ambiente a outro e olha para todos os lados, no celular ou no computador. Eu envio o acesso pelo WhatsApp.</p>
+      </div>
+      <button type="button" class="btn js-vv" data-local="plantas">Solicitar visita virtual</button>
     </div>
     <div class="un-tabs" role="tablist" aria-label="Plantas do Zabaleta Milano">
       <button type="button" class="un-tab" role="tab" id="tab-f01" aria-controls="un-f01" aria-selected="true"><b>Final 01</b><span>163,94 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f02" aria-controls="un-f02" aria-selected="false"><b>Final 02</b><span>169,63 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f03" aria-controls="un-f03" aria-selected="false"><b>Final 03</b><span>134,16 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f04" aria-controls="un-f04" aria-selected="false"><b>Final 04</b><span>123,65 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f05" aria-controls="un-f05" aria-selected="false"><b>Final 05</b><span>129,81 m²</span></button><button type="button" class="un-tab" role="tab" id="tab-f06" aria-controls="un-f06" aria-selected="false"><b>Final 06</b><span>111,91 m²</span></button>
@@ -1135,6 +1160,73 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   tabs.forEach(function(b){b.addEventListener('click',function(){
     tabs.forEach(function(o){var on=o===b;o.setAttribute('aria-selected',on?'true':'false');document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
   });});
+})();
+</script>
+<dialog class="vv" id="vv" aria-labelledby="vvTitulo">
+  <form class="lead-form" id="vvForm" aria-label="Visita virtual" novalidate>
+    <button type="button" class="vv-fechar" id="vvFechar" aria-label="Fechar">&times;</button>
+    <div id="vvCorpo">
+      <h3 id="vvTitulo">Solicitar visita virtual</h3>
+      <p class="sub">Preencha seus dados e siga para o WhatsApp. Eu envio o acesso por lá.</p>
+      <div class="vv-dupla">
+        <div><label for="vvNome">Nome</label><input type="text" id="vvNome" autocomplete="given-name" required></div>
+        <div><label for="vvSobrenome">Sobrenome</label><input type="text" id="vvSobrenome" autocomplete="family-name" required></div>
+      </div>
+      <label for="vvTel">Telefone com DDD</label><input type="tel" id="vvTel" autocomplete="tel" inputmode="tel" placeholder="(53) 9xxxx-xxxx" required>
+      <label for="vvEmail">E-mail</label><input type="email" id="vvEmail" autocomplete="email" inputmode="email" required>
+      <p class="vv-aviso" id="vvAviso" role="alert"></p>
+      <button type="submit" class="btn" id="vvEnviar" style="margin-top:8px">Continuar no WhatsApp</button>
+      <p class="vv-priv">Seus dados são usados só para este atendimento. <a href="https://maysimoveis.com/privacidade/" target="_blank" rel="noopener">Privacidade</a></p>
+    </div>
+  </form>
+</dialog>
+<script>
+// Visita virtual: grava o lead na Plataforma (lead_site) e abre o WhatsApp.
+// Se a gravação falhar, o WhatsApp abre igual, com os dados na mensagem.
+(function(){
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3aHdlc3ZtcXZ4YWt2anRzcmRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MjI3MjMsImV4cCI6MjEwMjE5ODcyM30.-8YOH8sLts-lK-u6ALcbnlQHhVOsgZrKQWg5B3DhjRE';
+  var $=function(id){return document.getElementById(id);};
+  var vv=$('vv'),form=$('vvForm'),local='';
+  var celular=window.matchMedia('(max-width: 767px)').matches||/Mobi|iPhone|Android/i.test(navigator.userAgent);
+  document.querySelectorAll('.js-vv').forEach(function(b){b.addEventListener('click',function(){
+    local=b.getAttribute('data-local')||'';vv.showModal();document.body.style.overflow='hidden';
+  });});
+  $('vvFechar').addEventListener('click',function(){vv.close();});
+  vv.addEventListener('click',function(e){if(e.target===vv)vv.close();});
+  vv.addEventListener('close',function(){document.body.style.overflow='';});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=$('vvNome').value.trim(),sobrenome=$('vvSobrenome').value.trim(),tel=$('vvTel').value.trim(),email=$('vvEmail').value.trim();
+    function erro(id,t){$('vvAviso').textContent=t;$(id).focus();}
+    if(!nome)return erro('vvNome','Preencha o seu nome.');
+    if(!sobrenome)return erro('vvSobrenome','Preencha o seu sobrenome.');
+    if(tel.replace(/\D/g,'').length<10)return erro('vvTel','Confira o telefone com DDD.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return erro('vvEmail','Confira o e-mail.');
+    $('vvAviso').textContent='';
+    var completo=nome+' '+sobrenome;
+    var url='https://wa.me/5553981041499?text='+encodeURIComponent('Olá, quero fazer a visita virtual do Zabaleta Milano.\nNome: '+completo+'\nTelefone: '+tel+'\nE-mail: '+email);
+    // No computador a janela precisa abrir dentro do clique, senão o navegador bloqueia.
+    var janela=celular?null:window.open('','_blank');
+    var q=new URLSearchParams(location.search);
+    var origem=['utm_source','utm_campaign','utm_content'].map(function(k){return q.get(k);}).filter(Boolean).join(' / ');
+    var btn=$('vvEnviar');btn.disabled=true;btn.textContent='Abrindo o WhatsApp…';
+    var ctrl=window.AbortController?new AbortController():null;
+    var limite=setTimeout(function(){if(ctrl)ctrl.abort();},6000);
+    fetch('https://gwhwesvmqvxakvjtsrdn.supabase.co/rest/v1/lead_site',{
+      method:'POST',keepalive:true,signal:ctrl?ctrl.signal:undefined,
+      headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({nome:completo,telefone:tel,email:email,
+        mensagem:'Pediu a visita virtual do Zabaleta Milano pela LP (botão: '+local+').'+(origem?' Origem: '+origem+'.':''),
+        imovel_ref:'Zabaleta Milano',pagina:location.hostname+location.pathname+location.search,origem:'LP Zabaleta Milano'})
+    }).catch(function(){}).then(function(){
+      clearTimeout(limite);
+      try{if(window.fbq)window.fbq('track','Lead',{content_name:'Zabaleta Milano, visita virtual'});}catch(x){}
+      $('vvCorpo').innerHTML='<h3 id="vvTitulo">Falta só enviar a mensagem.</h3><p class="sub">Ela já está escrita no WhatsApp. Se ele não abriu, toque no botão.</p><a class="btn" target="_blank" rel="noopener">Abrir o WhatsApp</a>';
+      $('vvCorpo').querySelector('a').href=url;
+      if(janela&&!janela.closed)janela.location.href=url;
+      else if(celular)(window.top||window).location.href=url;
+    });
+  });
 })();
 </script>
 </body>
