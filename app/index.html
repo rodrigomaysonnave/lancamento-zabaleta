@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Zabaleta Milano nos óculos</title><meta name="theme-color" content="#4a1216"><link rel="manifest" href="manifest.json"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--vinho:#4a1216;--cobre:#8a5a34;--linha:#cdbba6;--tinta:#33261d;--serif:"Times New Roman",Tinos,serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:500 20px/1.45 system-ui,sans-serif;color:var(--tinta);background:#f3eee7;min-height:100dvh;padding:28px clamp(18px,4vw,48px) 40px}
+body>*{max-width:1180px;margin-inline:auto}:focus-visible{outline:4px solid var(--cobre);outline-offset:4px}
+header{display:flex;align-items:center;gap:24px}header img{height:84px}h1{font:400 clamp(28px,4vw,44px)/1.1 var(--serif);color:var(--vinho)}
+#painel{margin-top:24px;padding:24px;background:#fffdfa;border:1px solid var(--linha);border-radius:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+#texto{flex:1 1 320px}#estado{font-size:24px;font-weight:650;color:var(--vinho)}
+#baixar{font:650 24px/1.2 system-ui,sans-serif;min-height:76px;padding:14px 36px;border:0;border-radius:14px;background:var(--vinho);color:#fff;cursor:pointer}#baixar:hover{background:#6b1d23}
+#barra{flex:1 1 100%;height:18px;border-radius:9px;background:#e6ded3;overflow:hidden}#barra i{display:block;height:100%;width:0;background:var(--cobre)}
+#aptos{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#aptos a{display:block;color:inherit;text-decoration:none;background:#fffdfa;border:2px solid var(--linha);border-radius:16px;overflow:hidden}
+#aptos a[href]:hover{border-color:var(--vinho)}#aptos a:not([href]){opacity:.5}
+#aptos img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#e6ded3}#aptos div{padding:14px 18px 18px}#aptos strong{display:block;font:400 30px/1.2 var(--serif);color:var(--vinho)}#aptos span{display:block;font-size:18px}
+@media(max-width:760px){#aptos{grid-template-columns:repeat(2,1fr);gap:12px}header img{height:58px}#baixar{width:100%}#aptos strong{font-size:24px}#aptos span{font-size:16px}#aptos div{padding:10px 12px 14px}}
+</style></head><body>
+<header><img src="logo.webp" alt="Zabaleta Milano"><h1>Visita nos óculos</h1></header>
+<section id="painel"><div id="texto"><p id="estado" role="status">Verificando o aparelho</p><p id="dica"></p></div><button id="baixar" type="button" hidden>Baixar</button><div id="barra" hidden><i></i></div></section>
+<main id="aptos"></main>
+<script>
+const $=s=>document.querySelector(s),RAIZ=new URL('.',location.href).pathname,TOUR=RAIZ.replace(/app\/$/,'tour/'),mb=b=>Math.round(b/1e6)
+let L,faltam=[],baixando=false
+const diz=(a,b='')=>{$('#estado').textContent=a;$('#dica').textContent=b}
+const guarda=()=>caches.open('milano-visitas')
+async function olhar(){
+ const c=await guarda(),tem=new Set();faltam=[]
+ await Promise.all(L.arquivos.map(async f=>{const r=await c.match(RAIZ+f.a);if(r)tem.add(f.a);if(r?.headers.get('X-Soma')!==f.h)faltam.push(f)}))
+ const pronto=L.aptos.map(a=>L.arquivos.every(f=>!f.a.startsWith(`final-0${a.n}/`)||tem.has(f.a)))
+ $('#aptos').innerHTML=L.aptos.map((a,i)=>`<a ${pronto[i]?`href="final-0${a.n}/"`:'aria-disabled="true"'}><img src="final-0${a.n}/capa.jpg" alt=""><div><strong>Final 0${a.n}</strong><span>${a.area}</span><span>${a.quartos}</span></div></a>`).join('')
+ return{tem:tem.size,todos:pronto.every(Boolean)}
+}
+async function mostrar(){
+ const e=await olhar(),peso=faltam.reduce((s,f)=>s+f.t,0),b=$('#baixar');b.hidden=!faltam.length;$('#barra').hidden=true
+ if(!faltam.length)diz('Pronto. Funciona sem internet.','Escolha um apartamento e toque em Entrar em VR.')
+ else if(e.todos){diz('Há uma versão nova das visitas.','A versão guardada continua funcionando.');b.textContent=`Atualizar (${mb(peso)||1} MB)`}
+ else if(e.tem){diz('O download parou no meio.','Ele continua de onde parou.');b.textContent=`Continuar (${mb(peso)||1} MB)`}
+ else{diz('Baixe uma vez e use sem internet.','Faça isso no Wi-Fi e deixe esta página aberta até terminar.');b.textContent=`Baixar tudo (${mb(peso)} MB)`}
+}
+async function um(f,c){
+ for(let i=0;;i++)try{
+  const r=await fetch(`${TOUR}${f.a}?v=${f.h}`,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status)
+  const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)
+  if(h!==f.h)throw Error('arquivo diferente: '+f.a)
+  return await c.put(RAIZ+f.a,new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream','Content-Length':String(b.byteLength),'Accept-Ranges':'bytes','X-Soma':h}}))
+ }catch(e){if(i>2||e.name==='QuotaExceededError')throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}
+}
+$('#baixar').onclick=async()=>{
+ if(baixando)return;baixando=true;$('#baixar').hidden=true;$('#barra').hidden=false
+ let trava,erro;try{trava=await navigator.wakeLock?.request('screen')}catch{}
+ try{await navigator.storage?.persist?.()}catch{}
+ const total=faltam.reduce((s,f)=>s+f.t,0);let feito=0;const anda=()=>{$('#barra i').style.width=100*feito/total+'%';diz(`Baixando: ${mb(feito)} de ${mb(total)} MB`,'Deixe esta página aberta até terminar.')};anda()
+ // a página de cada visita entra por último: ela só troca quando as fotos já chegaram
+ const c=await guarda(),fim=f=>f.a.endsWith('index.html')
+ for(const fila of[faltam.filter(f=>!fim(f)),faltam.filter(fim)])await Promise.all([1,2,3,4].map(async()=>{for(let f;!erro&&(f=fila.shift());)try{await um(f,c);feito+=f.t;anda()}catch(e){erro||=e}}))
+ if(!erro){const vale=new Set(L.arquivos.map(f=>RAIZ+f.a));for(const k of await c.keys())if(!vale.has(new URL(k.url).pathname))await c.delete(k)}
+ trava?.release().catch(()=>{});baixando=false;await mostrar()
+ if(erro){console.error(erro);diz(erro.name==='QuotaExceededError'?'Falta espaço no aparelho.':'O download parou.',erro.name==='QuotaExceededError'?'Libere espaço e toque em Continuar.':'Confira a internet e toque no botão para continuar.')}
+}
+;(async()=>{try{
+ if(!navigator.serviceWorker||!window.caches)return diz('Este navegador não guarda a visita.','Abra no navegador do próprio óculos, fora da janela anônima.')
+ await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+ if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});navigator.serviceWorker.ready.then(()=>setTimeout(r,3000))})
+ if(!navigator.serviceWorker.controller&&!sessionStorage.recarregou){sessionStorage.recarregou=1;return location.reload()}
+ L=await(await fetch('lista.json')).json();await mostrar()
+}catch(e){console.error(e);diz('Não consegui abrir a lista das visitas.','Confira a internet e recarregue a página.')}})()
+</script></body></html>
