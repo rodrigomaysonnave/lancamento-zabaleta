@@ -20,6 +20,7 @@ async function visita(req, rel) {
 }
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(RAIZ)) return
+  if (/^teste(\/|$)/i.test(u.pathname.slice(RAIZ.length))) return // página de teste vai direto na rede: resposta redirecionada daqui trava a navegação
   const rel = decodeURIComponent(u.pathname.slice(RAIZ.length))
   if (/^final-0[1-6]$/.test(rel)) return e.respondWith(Response.redirect(RAIZ + rel + '/' + u.search))
   e.respondWith(/^final-0[1-6]\//.test(rel) ? visita(e.request, rel) : casca(e.request))
